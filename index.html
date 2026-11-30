@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uox3LdzkHyezaK28ovTa6XnjkEX1WaeeulfBs3HV5dk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-giVQLHGww6Qo7AvJuEg40rf6eh6LWdeZRqY0j0dnA/s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -491,6 +491,19 @@ img{user-select:none;-webkit-user-drag:none}
 .tl.great,.tl.good{background:rgba(62,242,176,.16);color:#8cf5c7}
 .tl.wait{background:rgba(255,77,109,.14);color:#ff9fb1}
 .tl.hit{background:rgba(255,190,90,.2);color:#ffd27a}
+.subrow{margin:-4px -18px 12px;padding:2px 18px}
+.subrow .fchip{height:30px;font-size:12px;border-radius:10px}
+.mp{margin-top:14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 12%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--fc) 35%,var(--line))}
+.mp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mp-head h3{margin:0;font-size:16px}
+.mp-head span{font-size:11.5px;color:var(--ink-3);font-weight:700}
+.mp-inputs{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.mp-inputs .field.mini{flex:1;min-width:140px}
+.mp .picklist{margin-top:12px}
+.mp-sub h4{margin:18px 0 0;font-size:14px}
+.mp-empty{margin:4px 0 0;font-size:13.5px;color:var(--ink-2);line-height:1.5}
+.mp-note{margin:10px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.conf.pos{color:#8cf5c7}.conf.neg{color:#ff9fb1}
 .badge.back{background:rgba(20,24,48,.88);color:#c4d2ff;border-color:rgba(140,170,255,.5)}
 .badge.tmb{background:rgba(3,38,26,.85);color:#8cf5c7;border-color:rgba(62,242,176,.5)}
 .tgtb{position:absolute;top:-2px;right:2px;height:18px;padding:0 5px;border-radius:9px;background:#ffb547;color:#2e1400;font-size:10px;font-weight:800;display:grid;place-items:center;white-space:nowrap;box-shadow:0 0 0 2px var(--bg)}
@@ -544,6 +557,7 @@ kbd{font-family:inherit;font-size:10.5px;padding:1px 6px;border-radius:5px;borde
     </div>
     <div style="display:flex;gap:8px">
     <button class="icon-btn" id="openHelp" aria-label="How it works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17.2v.01"/></svg></button>
+    <button class="icon-btn" id="openSurprise" aria-label="Surprise me: random filters"><span style="font-size:19px;line-height:1">🎲</span></button>
     <button class="icon-btn" id="openFilters" aria-label="Deck filters">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
       <span class="dot" id="filterDot" hidden></span>
@@ -648,7 +662,7 @@ function cleanEntry(e){
   const card = cleanCard(e && e.card); if(!card) return null;
   const prio = [1,2,3].includes(e.prio) ? e.prio : 2;
   return { card, prio, want: GRADES.includes(e.want) ? e.want : "Raw", got: e.got===true, note: str(e.note,500), added: num(e.added) ?? Date.now(),
-    folders: Array.isArray(e.folders) ? [...new Set(e.folders.filter(f => typeof f==="string" && /^[a-z0-9]{1,12}$/.test(f)))].slice(0,30) : [], paid: num(e.paid), target: num(e.target), sellAt: num(e.sellAt) };
+    folders: Array.isArray(e.folders) ? [...new Set(e.folders.filter(f => typeof f==="string" && /^[a-z0-9]{1,12}$/.test(f)))].slice(0,30) : [], paid: num(e.paid), target: num(e.target), sellAt: num(e.sellAt), goal: (g => g!=null && g>=0 && g<=500 ? g : null)(num(e.goal)) };
 }
 const FOLDER_COLORS = ["#8b6cff","#3ef2b0","#ffb547","#4fd8ff","#ff6fb5","#ff4d6d"];
 const FOLDER_EMOJI = ["💎","💸","🔥","📈","⚠️","🎁","📦","⭐","❤️","🌙","⚡","🐉","👻","🌊","🍀","🏆","🎯","🧸"];
@@ -680,9 +694,19 @@ function cleanFolders(arr){
     const type = f.type==="smart" ? "smart" : "manual", rule = type==="smart" ? cleanRule(f.rule) : null;
     if(type==="smart" && !rule) continue;
     ids.add(f.id);
-    out.push({ id:f.id, name:str(f.name,30) || "Folder", emoji:FOLDER_EMOJI.includes(f.emoji) ? f.emoji : "📁", color:FOLDER_COLORS.includes(f.color) ? f.color : FOLDER_COLORS[0], type, ...(rule ? {rule} : {}) });
+    const parent = type==="manual" && ROOTS.includes(f.parent) && f.id!==f.parent && !ROOTS.includes(f.id) ? f.parent : null;
+    out.push({ id:f.id, name:str(f.name,30) || "Folder", emoji:FOLDER_EMOJI.includes(f.emoji) ? f.emoji : "📁", color:FOLDER_COLORS.includes(f.color) ? f.color : FOLDER_COLORS[0], type, ...(rule ? {rule} : {}), ...(parent ? {parent} : {}) });
   }
   return out;
+}
+/* PC and To flip are fixed folders (they get monthly picks); other manual folders can sit inside them */
+const ROOTS = ["pc","flip"];
+const PURPOSE = {pc:{name:"PC", word:"collect"}, flip:{name:"To flip", word:"flip"}};
+function ensureRoots(list){
+  const out = list.filter(f => !ROOTS.includes(f.id));
+  const roots = ROOTS.map(id => { const f = list.find(x => x.id===id), base = STARTER_FOLDERS.find(x => x.id===id);
+    return f ? {...f, type:"manual", rule:undefined, parent:undefined} : {...base}; }).map(f => { delete f.rule; delete f.parent; return f; });
+  return [...roots, ...out].slice(0, 30);
 }
 function cleanChase(obj){
   const out = {}; if(!obj || typeof obj!=="object") return out;
@@ -729,7 +753,7 @@ const S = {
 };
 S.chase = cleanChase(LS.get("chase", {}));
 S.decisions = cleanDecisions(LS.get("decisions", {}));
-S.folders = cleanFolders(LS.get("folders", null)) || STARTER_FOLDERS.map(f => ({...f}));
+S.folders = ensureRoots(cleanFolders(LS.get("folders", null)) || STARTER_FOLDERS.map(f => ({...f})));
 if(!LS.get("hasTargetFolder", false)){ if(!S.folders.some(f => f.rule?.kind==="target") && S.folders.length < 30) S.folders.push({...STARTER_FOLDERS.at(-1), rule:{kind:"target"}}); LS.set("folders", S.folders); LS.set("hasTargetFolder", true); }
 S.fee = (() => { const f = num(LS.get("fee", 0)); return f!=null && f>=0 && f<=50 ? f : 0; })();
 S.chartRange = ["1m","3m","1y","all"].includes(LS.get("chartRange","3m")) ? LS.get("chartRange","3m") : "3m";
@@ -845,6 +869,29 @@ function returnReason(id){
   const ago = today() - info[0]; if(ago >= days) return `↩ Passed ${ago >= 60 ? Math.round(ago/30)+" months" : ago+" days"} ago`;
   return null;
 }
+/* ---------- surprise me: random filters ---------- */
+const MAIN_SETS = () => S.sets.filter(s => !["Other","POP","NP"].includes(s.series));
+function rollFilters(base){
+  const f = JSON.parse(JSON.stringify(base)), R = Math.random, pick = a => a[Math.floor(R() * a.length)], label = [];
+  Object.assign(f, {q:"", rarities:[], kinds:[], mons:[], gens:[], order:"shuffle", preset:R() < 0.7 ? "chase" : "hits"});
+  const eras = [...new Set(MAIN_SETS().map(s => s.series))];
+  if(R() < 0.45){ const era = pick(eras); f.sets = MAIN_SETS().filter(s => s.series===era).map(s => s.id); label.push(era + " era"); }
+  else { const n = 3 + Math.floor(R() * 4); f.sets = shuffle(MAIN_SETS().map(s => s.id)).slice(0, n); label.push(n + " random sets"); }
+  const m = R();
+  if(m < 0.25){ const g = 1 + Math.floor(R() * 9); f.gens = [g]; label.push("Gen " + g); }
+  else if(m < 0.45){ const [g, list] = pick(GROUPS); f.mons = list.slice(); label.push(g); }
+  if(R() < 0.35){ const [mn, mx] = pick([[5,25],[20,60],[50,150],[100,0]]); f.minPrice = Math.max(base.minPrice || 0, mn); f.maxPrice = mx && mx > f.minPrice ? mx : 0; if(f.maxPrice) label.push(`$${f.minPrice}–${f.maxPrice}`); else if(f.minPrice !== (base.minPrice||0)) label.push(`$${f.minPrice}+`); }
+  return {f, label:label.join(" · ")};
+}
+function surpriseMe(){
+  if(!S.sets.length) return;
+  if(!S.surprise) S.surpriseBase = JSON.parse(JSON.stringify(S.filters));
+  S.surprise = {tries:0}; rollAndBuild();
+  if(S.view!=="swipe") setView("swipe");
+}
+function rollAndBuild(){
+  const r = rollFilters(S.surpriseBase); S.filters = r.f; S.surprise.label = r.label; LS.set("filters", S.filters); buildPool();
+}
 async function buildPool(){
   S.deckMode = "browse";
   const f = S.filters; const myBuild = ++S.buildId;
@@ -876,6 +923,7 @@ async function buildPool(){
       pool = mixed.concat(back.slice(bi));
     } else sortPool(pool);
   } else sortPool(pool);
+  if(S.surprise && pool.length < 25 && S.surprise.tries < 6 && out.length){ S.surprise.tries++; return rollAndBuild(); }
   S.cands = pool; S.idx = 0; S.history = [];
   if(errors.length && !out.length) toast(ICON.warn, "Couldn't reach the card catalog. Check your connection.");
   if(priceFilterOn() && pool.length){
@@ -1151,11 +1199,14 @@ function renderMeta(){
   if(S.deckMode === "picks"){
     $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill pickpill" data-act="exitPicks">✦ Claude's picks <span aria-hidden="true">✕</span></button>`;
   } else {
+    if(S.surprise?.label){ $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill" data-act="filters">🎲 ${esc(S.surprise.label)}</button><button class="pill" data-act="surprise" aria-label="Reroll">🎲 Reroll</button>`; }
+    else {
     const bits = [f.rarities.length ? "Custom rarity" : (PRESETS[f.preset]?.label || "Custom")];
     if(f.mons.length || f.gens.length) bits.push(f.mons.length===1 && !f.gens.length ? DEX[f.mons[0]-1] : `${f.mons.length + f.gens.length} Pokémon filters`);
     else bits.push(`${nSets} set${nSets===1?"":"s"}`);
     if(priceRangeLabel()) bits.push(priceRangeLabel());
     $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill" data-act="filters">${esc(bits.join(" · "))}</button>`;
+    }
   }
   const n = (f.q?1:0) + (f.mons.length||f.gens.length?1:0) + (f.kinds.length?1:0);
   const dot = $("#filterDot"); dot.hidden = !n; dot.textContent = n;
@@ -1409,7 +1460,7 @@ async function startPicksDeck(){
 const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function inFolder(e, f){
   if(!f || f.id==="all") return true;
-  if(f.type==="manual") return e.folders.includes(f.id);
+  if(f.type==="manual") return e.folders.includes(f.id) || (ROOTS.includes(f.id) && e.folders.some(id => folderById(id)?.parent===f.id));
   const r = f.rule, c = e.card;
   switch(r.kind){
     case "signal": {
@@ -1426,8 +1477,14 @@ function inFolder(e, f){
   return false;
 }
 const folderById = id => S.folders.find(f => f.id===id) || null;
+const subfoldersOf = id => S.folders.filter(f => f.parent===id);
+const orderedManual = () => S.folders.filter(f => f.type==="manual" && !f.parent).flatMap(f => [f, ...subfoldersOf(f.id)]);
+const rootOf = f => !f ? null : ROOTS.includes(f.id) ? f.id : f.parent || null;
+const folderLabel = f => f.parent ? `${folderById(f.parent)?.name || ""} › ${f.name}` : f.name;
 function ruleText(f){
-  if(f.type!=="smart") return "Cards you add yourself";
+  if(f.id==="pc") return "Cards you want to keep";
+  if(f.id==="flip") return "Cards to buy now and sell later for a profit";
+  if(f.type!=="smart") return f.parent ? `Part of ${folderById(f.parent)?.name || ""}` : "Cards you add yourself";
   const r = f.rule;
   return r.kind==="signal" ? (r.value==="buy" ? "Cards you're hunting that show 📈 or 💎, or rate as a great time to buy" : "Cards you own that are climbing, spiking or in a good sell window")
     : r.kind==="set" ? `Every card from ${S.setMap[r.value]?.name || r.value}`
@@ -1441,10 +1498,10 @@ function folderEntries(fid){ const f = fid==="all" ? null : folderById(fid); ret
 /* quick "Add to folder?" bar after a right swipe */
 let fbarTimer = null, fbarCard = null;
 function showFolderBar(id){
-  const manual = S.folders.filter(f => f.type==="manual"); if(!manual.length) return;
+  const manual = orderedManual(); if(!manual.length) return;
   fbarCard = id; const bar = $("#fbar");
   const draw = () => { const e = S.chase[fbarCard]; if(!e) return hideFolderBar();
-    bar.innerHTML = `<span class="fb-t">Add to folder?</span><div class="fb-chips">${manual.map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-fb="${f.id}">${f.emoji} ${esc(f.name)}</button>`).join("")}</div>`; };
+    bar.innerHTML = `<span class="fb-t">Add to folder?</span><div class="fb-chips">${manual.map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-fb="${f.id}">${f.emoji} ${esc(folderLabel(f))}</button>`).join("")}</div>`; };
   draw(); bar.classList.add("on");
   bar.onclick = ev => { const b = ev.target.closest("[data-fb]"); if(!b) return; const e = S.chase[fbarCard]; if(!e) return;
     const i = e.folders.indexOf(b.dataset.fb); i>=0 ? e.folders.splice(i,1) : e.folders.push(b.dataset.fb); saveChase(); draw();
@@ -1456,12 +1513,13 @@ function hideFolderBar(){ clearTimeout(fbarTimer); $("#fbar").classList.remove("
 
 /* folder editor */
 let fdraft = null;
-function openFolderEditor(id){
+function openFolderEditor(id, parent){
   const f = id ? folderById(id) : null;
-  fdraft = f ? JSON.parse(JSON.stringify(f)) : {id:null, name:"", emoji:"📦", color:FOLDER_COLORS[Math.floor(Math.random()*FOLDER_COLORS.length)], type:"manual"};
-  openSheet("folder", `<div class="sheet-head"><h2>${f ? "Edit folder" : "New folder"}</h2><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
+  fdraft = f ? JSON.parse(JSON.stringify(f)) : {id:null, name:"", emoji:"📦", color:FOLDER_COLORS[Math.floor(Math.random()*FOLDER_COLORS.length)], type:"manual", ...(ROOTS.includes(parent) ? {parent} : {})};
+  const isRoot = f && ROOTS.includes(f.id);
+  openSheet("folder", `<div class="sheet-head"><h2>${f ? "Edit folder" : fdraft.parent ? `New ${esc(folderById(fdraft.parent)?.name || "")} subfolder` : "New folder"}</h2><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
     <div class="sheet-body" id="fdBody"></div>
-    <div class="sheet-foot">${f ? `<button class="btn danger" data-act="fdDelete">Delete</button>` : ""}<button class="btn primary block" style="flex:1" data-act="fdSave">${f ? "Save" : "Create folder"}</button></div>`);
+    <div class="sheet-foot">${f && !isRoot ? `<button class="btn danger" data-act="fdDelete">Delete</button>` : ""}<button class="btn primary block" style="flex:1" data-act="fdSave">${f ? "Save" : "Create folder"}</button></div>`);
   renderFolderEditor();
 }
 function renderFolderEditor(){
@@ -1480,10 +1538,12 @@ function renderFolderEditor(){
     <div class="sec"><div class="field"><input id="fdName" maxlength="30" placeholder="Folder name, e.g. PC or To flip" value="${esc(d.name)}" autocomplete="off"></div></div>
     <div class="sec"><div class="sec-t"><h3>Icon</h3></div><div class="emoji-grid">${FOLDER_EMOJI.map(x => `<button class="emo ${d.emoji===x?"on":""}" data-emo="${x}">${x}</button>`).join("")}</div></div>
     <div class="sec"><div class="sec-t"><h3>Color</h3></div><div class="colors">${FOLDER_COLORS.map(c => `<button class="dotc ${d.color===c?"on":""}" style="--c:${c}" data-col="${c}" aria-label="Color"></button>`).join("")}</div></div>
+    ${ROOTS.includes(d.id) ? `<div class="sec"><div class="help">${d.id==="pc" ? "Cards you want to keep." : "Cards you plan to buy and sell later for a profit."} This folder gets monthly buy picks${d.id==="flip" ? " and sell signals" : ""}. Add subfolders to organize it.</div></div>` : `
+    ${d.type==="manual" ? `<div class="sec"><div class="sec-t"><h3>Put inside</h3></div><div class="seg">${[["","Nothing"],...ROOTS.map(r => [r, (folderById(r)?.emoji||"")+" "+(folderById(r)?.name||r)])].map(([k,l]) => `<button data-fpar="${k}" class="${(d.parent||"")===k?"on":""}">${esc(l)}</button>`).join("")}</div><div class="help">Cards in a subfolder also count toward ${esc(folderById("pc")?.name||"PC")} or ${esc(folderById("flip")?.name||"To flip")} and their monthly picks.</div></div>` : ""}
     <div class="sec"><div class="sec-t"><h3>Type</h3></div>
       <div class="seg">${[["manual","I pick the cards"],["smart","Fill automatically"]].map(([k,l]) => `<button data-ftype="${k}" class="${d.type===k?"on":""}">${l}</button>`).join("")}</div>
       <div class="help">${d.type==="manual" ? "Add cards from a card's details, after a right swipe, or by selecting several in your list." : "Pick a rule. Matching cards from your list show up here on their own."}</div></div>
-    ${d.type==="smart" ? `<div class="sec"><div class="sec-t"><h3>Rule</h3></div><div class="wrapchips" style="margin-bottom:10px">${kinds.map(([k,l]) => `<button class="chip ${r.kind===k?"on":""}" data-rk="${k}">${l}</button>`).join("")}</div>${ruleUI}</div>` : ""}`;
+    ${d.type==="smart" ? `<div class="sec"><div class="sec-t"><h3>Rule</h3></div><div class="wrapchips" style="margin-bottom:10px">${kinds.map(([k,l]) => `<button class="chip ${r.kind===k?"on":""}" data-rk="${k}">${l}</button>`).join("")}</div>${ruleUI}</div>` : ""}`}`;
   b.scrollTop = keep;
   $("#fdName").oninput = ev => { d.name = ev.target.value; const pv = b.querySelector(".fd-preview span:last-child"); if(pv) pv.textContent = d.name || "Folder name"; };
   const ss = $("#fdSet"); if(ss) ss.onchange = () => { d.rule = {kind:"set", value:ss.value}; if(!d.name && ss.value) { d.name = S.setMap[ss.value]?.name.slice(0,30) || ""; renderFolderEditor(); } };
@@ -1501,15 +1561,19 @@ function folderEditorClick(t){
   if(a==="close") return closeSheet();
   if(t.dataset.emo){ d.emoji = t.dataset.emo; }
   else if(t.dataset.col){ d.color = t.dataset.col; }
-  else if(t.dataset.ftype){ d.type = t.dataset.ftype; if(d.type==="smart" && !d.rule) d.rule = {kind:"signal", value:"buy"}; }
+  else if(t.dataset.fpar!==undefined){ if(t.dataset.fpar) d.parent = t.dataset.fpar; else delete d.parent; }
+  else if(t.dataset.ftype){ d.type = t.dataset.ftype; if(d.type==="smart"){ delete d.parent; if(!d.rule) d.rule = {kind:"signal", value:"buy"}; } }
   else if(t.dataset.rk){ d.rule = {kind:t.dataset.rk}; if(t.dataset.rk==="target" && !d.name) d.name = "At your price"; if(t.dataset.rk==="signal") d.rule.value="buy"; if(t.dataset.rk==="status") d.rule.value="grail"; delete d._monQ; }
   else if(t.dataset.rv){ d.rule.value = t.dataset.rv; }
   else if(t.dataset.fmon){ d.rule = {kind:"pokemon", value:+t.dataset.fmon}; d._monQ = DEX[+t.dataset.fmon-1]; if(!d.name) d.name = DEX[+t.dataset.fmon-1]; }
   else if(a==="fdDelete"){
     if(!t.dataset.armed){ t.dataset.armed="1"; t.textContent="Tap to confirm"; return; }
-    S.folders = S.folders.filter(f => f.id!==d.id); for(const e of Object.values(S.chase)) e.folders = e.folders.filter(x => x!==d.id);
-    saveFolders(); saveChase(); if(S.listFolder===d.id){ S.listFolder="all"; LS.set("listFolder","all"); }
-    closeSheet(); renderList(); toast(ICON.x, "Folder deleted"); return;
+    if(ROOTS.includes(d.id)) return;
+    const par = folderById(d.id)?.parent;
+    S.folders = S.folders.filter(f => f.id!==d.id);
+    for(const e of Object.values(S.chase)){ const had = e.folders.includes(d.id); e.folders = e.folders.filter(x => x!==d.id); if(had && par && !e.folders.includes(par)) e.folders.push(par); }
+    saveFolders(); saveChase(); if(S.listFolder===d.id){ S.listFolder = par || "all"; LS.set("listFolder", S.listFolder); }
+    closeSheet(); renderList(); toast(ICON.x, par ? `Folder deleted. Its cards stay in ${folderById(par)?.name}` : "Folder deleted"); return;
   }
   else if(a==="fdSave"){
     if(!d.name.trim()){ toast(ICON.warn, "Give your folder a name"); $("#fdName")?.focus(); return; }
@@ -1541,9 +1605,9 @@ function renderSelBar(){
   bar.classList.add("on");
 }
 function openFolderPicker(){
-  const manual = S.folders.filter(f => f.type==="manual");
+  const manual = orderedManual();
   openSheet("picker", `<div class="sheet-head"><h2>Add ${sel.ids.size} card${sel.ids.size===1?"":"s"} to…</h2><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
-    <div class="sheet-body"><div class="flist">${manual.map(f => `<button class="frow" data-pick="${f.id}" style="--fc:${f.color}"><span class="fd-emoji">${f.emoji}</span><span class="fr-n">${esc(f.name)}</span><span class="fr-c">${folderEntries(f.id).length}</span></button>`).join("") || `<div class="help">You don't have any pick-your-own folders yet.</div>`}
+    <div class="sheet-body"><div class="flist">${manual.map(f => `<button class="frow" data-pick="${f.id}" style="--fc:${f.color}"><span class="fd-emoji">${f.emoji}</span><span class="fr-n">${esc(folderLabel(f))}</span><span class="fr-c">${folderEntries(f.id).length}</span></button>`).join("") || `<div class="help">You don't have any pick-your-own folders yet.</div>`}
     <button class="frow new" data-act="newFolder"><span class="fd-emoji">＋</span><span class="fr-n">New folder</span></button></div></div>`);
 }
 
@@ -1577,7 +1641,9 @@ function renderList(soft){
   const sc = $("#listScroll"); const keep = sc.scrollTop;
   const sorts = [["priority","Priority"],["priceDesc","Price ↓"],["priceAsc","Price ↑"],["newest","Newest"],["set","Set"],["name","A–Z"]];
   const chip = (id, emoji, name, color, n) => `<button class="fchip ${fid===id?"on":""}" style="--fc:${color}" data-folder="${id}"><span>${emoji}</span>${esc(name)}<b>${n}</b></button>`;
-  const folderRow = `<div class="chips frow-chips">${chip("all","🗂️","All","#c4b2ff",Object.keys(S.chase).length)}${S.folders.map(f => chip(f.id, f.emoji, f.name, f.color, folderEntries(f.id).length)).join("")}<button class="fchip add" data-act="newFolder">＋ New</button></div>`;
+  const root = rootOf(F), R = root ? folderById(root) : null;
+  const folderRow = `<div class="chips frow-chips">${chip("all","🗂️","All","#c4b2ff",Object.keys(S.chase).length)}${S.folders.filter(f => !f.parent).map(f => chip(f.id, f.emoji, f.name, f.color, folderEntries(f.id).length).replace('class="fchip ', `class="fchip ${root===f.id && fid!==f.id ? "on " : ""}`)).join("")}<button class="fchip add" data-act="newFolder">＋ New</button></div>`
+    + (R ? `<div class="chips subrow">${chip(R.id, "", "All " + R.name, R.color, folderEntries(R.id).length).replace("<span></span>","")}${subfoldersOf(R.id).map(f => chip(f.id, f.emoji, f.name, f.color, folderEntries(f.id).length)).join("")}<button class="fchip add sm" data-act="newSub" data-root="${R.id}">＋ Subfolder</button></div>` : "");
   const hero = F ? `
     <div class="hero fhero" style="--fc:${F.color}">
       <div class="eyebrow">${F.emoji} ${esc(F.name)} ${F.type==="smart" ? `<span class="smart">AUTO</span>` : ""}</div>
@@ -1608,6 +1674,7 @@ function renderList(soft){
     <div class="list-head"><h1>${F ? esc(F.name) : "Chase list"}</h1><div class="row"><button class="icon-btn ${sel.on?"active":""}" data-act="select" aria-label="Select cards">${sel.on ? ICON.x : ICON.check}</button><button class="icon-btn" id="openExport" aria-label="Export">${ICON.share}</button></div></div>
     ${folderRow}
     ${hero}
+    ${F && ROOTS.includes(F.id) ? monthlyHTML(F) : ""}
     <div class="controls">
       <div class="seg" id="listSeg">
         <button data-f="hunting" class="${S.listFilter==="hunting"?"on":""}">Hunting · ${hunting.length}</button>
@@ -1623,14 +1690,16 @@ function renderList(soft){
         ${Object.keys(S.chase).length?"":`<button class="btn primary" data-act="swipe">${ICON.heart} Start swiping</button>`}</div>`}
     <div style="height:${sel.on?70:0}px"></div>
   `;
-  sc.scrollTop = keep;
+  sc.scrollTop = keep; wireMonthly();
   const fr = sc.querySelector(".frow-chips .fchip.on"); if(fr && !soft) fr.scrollIntoView({inline:"center", block:"nearest"});
   wireImgs(sc);
 }
 function tileHTML(e, i, soft){
   const c = e.card, p = priceOf(c.id);
   const tm = timingOf(c.id, e.got), hit = targetHit(e);
-  const tl = hit ? `<span class="tl hit">🎯 ${e.got ? "Sell price" : "Your price"}</span>`
+  const fs = e.got && rootOf(folderById(S.listFolder))==="flip" ? flipSell(e) : null;
+  const tl = fs && fs.status!=="hold" ? `<span class="tl ${SELL_LABEL[fs.status][1]}">${SELL_LABEL[fs.status][0]}</span>`
+    : hit ? `<span class="tl hit">🎯 ${e.got ? "Sell price" : "Your price"}</span>`
     : tm && ["great","good","wait","hold"].includes(tm.rating) && !(e.got && tm.rating==="hold") ? `<span class="tl ${RATING[tm.rating][1]}">${e.got ? (tm.rating==="good" ? "Sell window" : "") : tm.rating==="great" ? "Great buy" : "Wait"}</span>` : "";
   const dots = e.folders.map(id => folderById(id)).filter(Boolean).slice(0,4).map(f => `<i style="background:${f.color}" title="${esc(f.name)}"></i>`).join("");
   return `<button class="tile ${e.got?"got":""} ${sel.on?"selecting":""} ${sel.ids.has(c.id)?"picked":""}" data-open="${esc(c.id)}" style="${soft?"animation:none":`animation-delay:${Math.min(i,12)*35}ms`}">
@@ -1699,6 +1768,8 @@ function renderFilterBody(){
     if(open) setsHTML2 += list.map(s => `<button class="setc ${sel.has(s.id)?"on":""}" data-set="${esc(s.id)}"><div class="logo">${s.logo?`<img class="setlogo" src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">`:`<span class="fallback">${esc(s.name)}</span>`}</div><div class="nm">${esc(s.name)} · ${esc(s.release.slice(0,4))}</div><span class="ck">${ICON.check}</span></button>`).join("");
   }
   body.innerHTML = `
+    <div class="sec"><button class="btn ghost block" data-act="surpriseSheet">🎲 Surprise me: random sets, era, Pokémon and price</button>
+      <div class="help">Don't know the sets? Roll random filters and just swipe. Your minimum price is kept. Tap 🎲 again to reroll.</div></div>
     <div class="sec">
       <div class="field">${ICON.search}<input id="fQ" maxlength="60" placeholder="Search name or artist" value="${esc(draft.q)}" autocomplete="off"></div>
     </div>
@@ -1773,12 +1844,13 @@ function monSuggestHTML(){
 function applyFilterDraft(){
   const d = Object.assign({}, draft); delete d._setQ; delete d._open; delete d._rarOpen; delete d._monQ;
   if(!d.sets.length) d.sets = defaultSets();
+  if(S.surprise){ S.surprise = null; S.surpriseBase = null; }
   S.filters = d; LS.set("filters", d); buildPool();
 }
 function applyAndClose(){ sheetDirty = false; closeSheet(); applyFilterDraft(); if(S.view!=="swipe") setView("swipe"); }
 
 sheet.addEventListener("click", e => {
-  const t = e.target.closest("[data-range],[data-emo],[data-col],[data-ftype],[data-rk],[data-rv],[data-fmon],[data-pick],[data-dfold],[data-act],[data-set],[data-series],[data-toggle],[data-min],[data-mon],[data-unmon],[data-group],[data-gen],[data-kind],[data-preset],[data-order],[data-rar],[data-prio],[data-want],[data-ex]");
+  const t = e.target.closest("[data-range],[data-emo],[data-col],[data-fpar],[data-ftype],[data-rk],[data-rv],[data-fmon],[data-pick],[data-dfold],[data-act],[data-set],[data-series],[data-toggle],[data-min],[data-mon],[data-unmon],[data-group],[data-gen],[data-kind],[data-preset],[data-order],[data-rar],[data-prio],[data-want],[data-ex]");
   if(!t) return;
   if(sheetKind==="filters"){
     sheetDirty = true;
@@ -1799,6 +1871,7 @@ sheet.addEventListener("click", e => {
       const a = t.dataset.act;
       if(a==="close"){ closeSheet(); return; }
       if(a==="apply"){ applyAndClose(); return; }
+      if(a==="surpriseSheet"){ if(!S.surprise && draft) S.filters.minPrice = draft.minPrice; sheetDirty = false; closeSheet(); surpriseMe(); return; }
       if(a==="clearRar"){ draft.rarities = []; draft._rarOpen=false; }
       if(a==="clearMons"){ draft.mons = []; draft.gens = []; }
       if(a==="rarOpen"){ draft._rarOpen = !(draft._rarOpen||draft.rarities.length); if(!draft._rarOpen) draft.rarities=[]; }
@@ -1947,6 +2020,145 @@ function computeTiming(o){
   const aim = Math.max(price, hi * 0.95);
   return {rating, reasons:R, liq, relDays, price, lo, hi, pos, aim, stage, score:Math.round(sc)};
 }
+/* ---------- monthly folder picks: PC and To flip ----------
+   Folder score = buy score + purpose points:
+     upside to 95% of the 1-year high after fees: PC +2 pts per 10% (−5…+6), flip +4 per 10% (−10…+12)
+     flip only: sells often +3, rarely −4 · PC only: Grail +5
+   62+ makes the monthly list (max 10, best first, optional budget). Folders need 8 cards with 6+ weeks of history.
+   Max buy price: the highest price that still scores 62+ (each 1% of the 1-year range = 0.3 pts).
+   Flip sell target: your "Sell at" price, else the higher of 95% of the 1-year high and paid × (1 + goal) ÷ (1 − fees). */
+const BUY_BAR = 62, MIN_TRACKED = 8, MAX_PICKS = 10;
+const feeK = () => 1 - (S.fee || 0) / 100;
+const monthKey = (d = new Date()) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+const posNum = v => { const n = num(v); return n!=null && n > 0 && n < 1e7 ? n : null; };
+const parseIn = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(n) && n > 0 ? Math.min(n, 1e7) : null; };
+S.budget = (() => { const b = LS.get("budget", {}) || {}; return {pc:posNum(b.pc), flip:posNum(b.flip)}; })();
+S.flipGoal = (g => g!=null && g >= 0 && g <= 500 ? g : null)(num(LS.get("flipGoal", null)));
+S.monthly = (() => {
+  const raw = LS.get("monthly", {}), out = {past:[]}; if(!raw || typeof raw!=="object") return out;
+  const items = a => (Array.isArray(a) ? a : []).slice(0, 20).filter(x => x && /^[A-Za-z0-9._-]{1,40}$/.test(x.id||"") && num(x.p)!=null)
+    .map(x => ({id:x.id, p:num(x.p), max:num(x.max), sc:num(x.sc), why:str(x.why, 160)}));
+  for(const k of ROOTS){ const L = raw[k]; if(L && typeof L==="object" && /^\d{4}-\d{2}$/.test(L.m||"")) out[k] = {m:L.m, at:num(L.at) ?? Date.now(), b:posNum(L.b), over:num(L.over) ?? 0, items:items(L.items)}; }
+  out.past = (Array.isArray(raw.past) ? raw.past : []).slice(-48).filter(x => x && ROOTS.includes(x.purpose) && /^\d{4}-\d{2}$/.test(x.m||"")).map(x => ({m:x.m, purpose:x.purpose, items:items(x.items)}));
+  return out;
+})();
+const upsideAt = (price, hi) => price > 0 && hi ? (0.95 * hi * feeK() - price) / price : 0;
+/* the 1-year high to aim for: for cards under a year old, skip the first 60 days of launch hype */
+function refHigh(id, tm){
+  if(tm.relDays==null || tm.relDays >= 365) return tm.hi;
+  const h = histFor(id), start = today() - tm.relDays + 60, pts = h.filter(p => p[0] >= start).map(p => p[1]);
+  return pts.length >= 8 ? Math.max(...pts) : Math.min(tm.hi, tm.price * 1.25);
+}
+function folderEval(e, purpose){
+  const tm = timingOf(e.card.id, false);
+  if(!tm || tm.rating==="na" || tm.score==null) return null;
+  const hiRef = refHigh(e.card.id, tm);
+  const extra = p => {
+    const up = upsideAt(p, hiRef);
+    let x = purpose==="flip" ? clamp(Math.round(up * 40), -10, 12) : clamp(Math.round(up * 20), -5, 6);
+    if(purpose==="flip") x += tm.liq==="often" ? 3 : tm.liq==="rarely" ? -4 : 0;
+    if(purpose==="pc" && e.prio===3) x += 5;
+    return x;
+  };
+  const range = tm.hi - tm.lo;
+  const at = p => tm.score + (range > 0 ? 30 * (tm.price - p) / range : 0) + extra(p);
+  const score = Math.round(at(tm.price));
+  let maxBuy = null;
+  if(score >= BUY_BAR){ let p = tm.price; while(p * 1.01 <= Math.min(tm.hi, tm.price * 1.2) && at(p * 1.01) >= BUY_BAR) p *= 1.01; maxBuy = p; }
+  else { let p = tm.price; const stop = Math.max(0.01, tm.lo * 0.6); while(p > stop){ p *= 0.99; if(at(p) >= BUY_BAR){ maxBuy = p; break; } } }
+  const up = upsideAt(tm.price, hiRef), best = tm.reasons.filter(r => r.pts > 0).sort((a,b) => b.pts - a.pts)[0];
+  const why = [best?.t, up >= 0.15 ? `Room to rise about ${Math.round(up*100)}% to near its 1-year high, after fees` : null].filter(Boolean).join(". ");
+  return {id:e.card.id, score, price:tm.price, maxBuy:maxBuy!=null ? Math.round(maxBuy*100)/100 : null, why, up, liq:tm.liq};
+}
+function recGoal(e, tm){
+  if(!tm || tm.hi==null) return null;
+  const basis = e.paid ?? tm.price; if(!basis) return null;
+  let g = clamp(Math.round((0.95 * refHigh(e.card.id, tm) * feeK() - basis) / basis * 20) / 20, 0.15, 0.6);
+  if(tm.stage?.k==="oop" || STAR_MONS.test(e.card.name||"")) g += 0.1;
+  return Math.round(g * 100);
+}
+function flipSell(e){
+  if(!e?.got) return null;
+  const p = priceOf(e.card.id); if(p==null) return null;
+  const tm = timingOf(e.card.id, true), hasT = tm && tm.rating!=="na" && tm.hi!=null;
+  const rec = hasT ? recGoal(e, tm) : null, goal = e.goal ?? S.flipGoal ?? rec ?? 30;
+  const target = e.sellAt ?? (Math.max(hasT ? 0.95 * refHigh(e.card.id, tm) : 0, e.paid!=null ? e.paid * (1 + goal/100) / feeK() : 0) || null);
+  const net = p * feeK(), gain = e.paid!=null ? net - e.paid : null;
+  let status = "hold";
+  if((target && p >= target) || (tm?.rating==="good" && (gain==null || gain >= 0))) status = "sell";
+  else if(target && p >= target * 0.9) status = "near";
+  return {status, target, keep:target ? target * feeK() : null, net, gain, goal, rec, price:p};
+}
+const SELL_LABEL = {sell:["Sell now","good"], near:["Near target","hit"], hold:["Hold",""]};
+function folderReady(purpose){ return folderEntries(purpose).every(e => shared[e.card.setId] !== undefined); }
+function lockFor(purpose){
+  const mk = monthKey(), budget = S.budget[purpose]; let L = S.monthly[purpose];
+  if(L && L.m===mk && (L.b ?? null)===(budget ?? null)) return L;
+  if(!folderReady(purpose)) return {loading:true};
+  const ents = folderEntries(purpose);
+  const tracked = ents.filter(e => { const tm = timingOf(e.card.id, e.got); return tm && tm.rating!=="na"; }).length;
+  if(tracked < MIN_TRACKED) return {short:MIN_TRACKED - tracked};
+  if(L && L.m!==mk && L.items.length) S.monthly.past = [...S.monthly.past, {m:L.m, purpose, items:L.items.map(x => ({id:x.id, p:x.p}))}].slice(-48);
+  const good = ents.filter(e => !e.got).map(e => folderEval(e, purpose)).filter(x => x && x.score >= BUY_BAR).sort((a,b) => b.score - a.score);
+  let left = budget ?? Infinity; const items = [];
+  for(const x of good){ if(items.length >= MAX_PICKS) break; if(x.price > left) continue; left -= x.price; items.push({id:x.id, p:x.price, max:x.maxBuy, sc:x.score, why:x.why}); }
+  L = {m:mk, at:Date.now(), b:budget, over:good.length - items.length, items};
+  S.monthly[purpose] = L; LS.set("monthly", S.monthly); return L;
+}
+function pastRecord(purpose){
+  let n = 0, up = 0, sum = 0;
+  for(const L of S.monthly.past.filter(x => x.purpose===purpose)) for(const it of L.items){ const now = priceOf(it.id); if(now==null || !it.p) continue; const d = (now - it.p) / it.p; n++; sum += d; if(d > 0) up++; }
+  return n ? {n, up, avg:sum/n} : null;
+}
+function monthlyHTML(F){
+  const purpose = F.id, L = lockFor(purpose), mName = new Date().toLocaleDateString(undefined, {month:"long"});
+  const next = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1).toLocaleDateString(undefined, {month:"short", day:"numeric"});
+  const thumb = e => `<div class="pthumb">${e?.card.img ? `<img src="${esc(e.card.img)}" alt="" loading="lazy">` : ""}</div>`;
+  let buy = "";
+  if(L.loading) buy = `<p class="mp-empty">Loading price history…</p>`;
+  else if(L.short) buy = `<p class="mp-empty">Add ${L.short} more card${L.short===1?"":"s"} with 6+ weeks of price history to get monthly picks for ${esc(F.name)}.</p>`;
+  else {
+    const rows = L.items.map(it => {
+      const e = S.chase[it.id]; if(!e) return "";
+      const now = priceOf(it.id), ev = e.got ? null : folderEval(e, purpose);
+      const tag = e.got ? `<span class="tl good">✓ Bought</span>` : ev && ev.score < BUY_BAR ? `<span class="tl wait">No longer a good buy</span>`
+        : it.max!=null && now!=null && now <= it.max ? `<span class="tl great">Good price now</span>` : `<span class="tl hit">Above max price</span>`;
+      const max = ev?.maxBuy ?? it.max;
+      return `<button class="pickrow" data-open="${esc(it.id)}">${thumb(e)}<div class="pbody">
+        <div class="ptop">${tag}<span class="conf">Score ${ev?.score ?? it.sc}</span></div>
+        <div class="pname">${esc(e.card.name)}</div><div class="pset">${esc(e.card.setName)} · #${esc(e.card.number)}</div>
+        <div class="pnums">Now <b>${money(now)}</b>${max!=null ? ` · Buy up to <b>${money(max)}</b>` : ""}${it.p && now!=null ? ` · <span class="${now>=it.p?"pos":"neg"}">${changeTxt(it.p, now)}</span> since ${new Date(L.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})}` : ""}</div>
+        ${it.why ? `<div class="preason">${esc(it.why)}</div>` : ""}</div></button>`;
+    }).join("");
+    buy = rows || `<p class="mp-empty">Nothing in ${esc(F.name)} is a good buy this month. Waiting is fine; prices are checked again on ${esc(next)}.</p>`;
+    if(L.over > 0) buy += `<p class="mp-note">${L.over} more good buy${L.over===1?"":"s"} didn't fit${L.b ? " your budget" : " in the top " + MAX_PICKS}.</p>`;
+  }
+  let sell = "";
+  if(purpose==="flip"){
+    const owned = folderEntries("flip").filter(e => e.got).map(e => ({e, fs:flipSell(e)})).filter(x => x.fs);
+    const ready = owned.filter(x => x.fs.status==="sell").sort((a,b) => (b.fs.gain ?? 0) - (a.fs.gain ?? 0)), near = owned.filter(x => x.fs.status==="near").length;
+    sell = `<div class="mp-sub"><h4>📉 Sell this month</h4></div>` + (ready.map(({e, fs}) => `<button class="pickrow" data-open="${esc(e.card.id)}">${thumb(e)}<div class="pbody">
+        <div class="ptop"><span class="tl good">Sell now</span>${fs.gain!=null ? `<span class="conf ${fs.gain>=0?"pos":"neg"}">${fs.gain>=0?"+":"−"}${money(Math.abs(fs.gain))} after fees</span>` : ""}</div>
+        <div class="pname">${esc(e.card.name)}</div><div class="pset">${esc(e.card.setName)} · #${esc(e.card.number)}</div>
+        <div class="pnums">Now <b>${money(fs.price)}</b>${fs.target ? ` · Sell target <b>${money(fs.target)}</b> (you keep ${money(fs.keep)})` : ""}${e.paid!=null ? ` · Paid ${money(e.paid)}` : ""}</div></div></button>`).join("")
+      || `<p class="mp-empty">${owned.length ? "Nothing to sell yet. Your flips are below their targets." : "Mark flip cards as owned (and what you paid) to get sell signals."}</p>`)
+      + (near ? `<p class="mp-note">${near} card${near===1?" is":"s are"} within 10% of the sell target.</p>` : "");
+  }
+  const rec = pastRecord(purpose);
+  return `<div class="mp" style="--fc:${F.color}">
+    <div class="mp-head"><h3>🗓️ ${esc(mName)} buys</h3><span>${L.at ? `Picked ${new Date(L.at).toLocaleDateString(undefined,{month:"short",day:"numeric"})} · next ${esc(next)}` : ""}</span></div>
+    <div class="mp-inputs"><div class="field mini"><span class="lbl">Budget $</span><input id="budIn" inputmode="decimal" maxlength="8" value="${S.budget[purpose] ?? ""}" placeholder="Optional"></div>
+    ${purpose==="flip" ? `<div class="field mini"><span class="lbl">Profit goal %</span><input id="goalAllIn" inputmode="decimal" maxlength="4" value="${S.flipGoal ?? ""}" placeholder="Auto"></div>` : ""}</div>
+    <div class="picklist">${buy}</div>${sell ? `<div class="picklist">${sell}</div>` : ""}
+    ${rec ? `<p class="mp-note">Past lists: ${rec.n} card${rec.n===1?"":"s"}, ${Math.round(rec.up/rec.n*100)}% up, average ${rec.avg>=0?"+":"−"}${Math.abs(rec.avg*100).toFixed(1)}% since picked.</p>` : ""}
+    <p class="mp-note">Picks are cards scoring ${BUY_BAR}+ out of 100 on the buy rules, adjusted for ${purpose==="flip" ? "profit room and how often it sells" : "profit room and your Grails"}. They can be wrong; not financial advice.</p>
+  </div>`;
+}
+function wireMonthly(){
+  const purpose = rootOf(folderById(S.listFolder)) === S.listFolder ? S.listFolder : null; if(!purpose) return;
+  const b = $("#budIn"); if(b) b.onchange = () => { S.budget[purpose] = parseIn(b.value); LS.set("budget", S.budget); renderList(true); };
+  const g = $("#goalAllIn"); if(g) g.onchange = () => { const v = parseIn(g.value); S.flipGoal = v!=null && v>=0 && v<=500 ? v : null; LS.set("flipGoal", S.flipGoal); renderList(true); };
+}
 /* ---------- graded (PSA) prices: prices/_graded.json, refreshed monthly ---------- */
 S.graded = null; let gradedP = null;
 function loadGraded(){
@@ -1997,24 +2209,29 @@ function timingHTML(c){
   const e = S.chase[c.id], owned = !!e?.got, tm = timingOf(c.id, owned); if(!tm) return "";
   const [label, cls] = RATING[tm.rating];
   const ico = g => g > 0 ? "✓" : g < 0 ? "✕" : "•";
-  let tgt = "";
+  let tgt = "", fline = "";
   if(e){
     const p = priceOf(c.id);
+    const inRoot = ROOTS.filter(r => inFolder(e, folderById(r)));
+    const fs = owned && inRoot.includes("flip") ? flipSell(e) : null;
+    const fe = !owned ? inRoot.map(r => [r, folderEval(e, r)]).filter(x => x[1]).sort((a,b) => b[1].score - a[1].score)[0] : null;
+    if(fe){ const [r, v] = fe; fline = `<p class="tm-aim">${esc(folderById(r)?.name || r)} score <b>${v.score}</b>: ${v.score >= BUY_BAR ? `a good buy up to <b>${money(v.maxBuy)}</b>` : v.maxBuy!=null ? `becomes a good buy at <b>${money(v.maxBuy)}</b> or less` : "not a good buy at any price in its 1-year range right now"}.</p>`; }
+    if(fs) fline = `<p class="tm-aim"><span class="tl ${SELL_LABEL[fs.status][1]}">${SELL_LABEL[fs.status][0]}</span> ${fs.target ? `Sell target <b>${money(fs.target)}</b>, you keep <b>${money(fs.keep)}</b> after ${S.fee||0}% fees${e.paid!=null ? ` (paid ${money(e.paid)}, ${e.sellAt!=null ? "your sell price" : `${fs.goal}% goal`})` : ". Add what you paid to use a profit goal"}.` : "Add what you paid to get a sell target."}</p>`;
     if(!owned){
       const st = e.target==null ? "" : p==null ? "" : p <= e.target ? `<span class="thit">🎯 At your price</span>` : `<span class="tmiss">${money(p - e.target)} above your max</span>`;
-      tgt = `<div class="tgtrow"><div class="field mini"><span class="lbl">My max price $</span><input id="tgtIn" inputmode="decimal" maxlength="8" value="${e.target!=null?e.target:""}" placeholder="${tm.lo!=null?Math.round(tm.lo + (tm.hi-tm.lo)*0.25):"optional"}"></div>${st}</div>`;
+      tgt = `<div class="tgtrow"><div class="field mini"><span class="lbl">My max price $</span><input id="tgtIn" inputmode="decimal" maxlength="8" value="${e.target!=null?e.target:""}" placeholder="${fe && fe[1].maxBuy!=null ? Math.round(fe[1].maxBuy) : tm.lo!=null?Math.round(tm.lo + (tm.hi-tm.lo)*0.25):"optional"}"></div>${st}</div>`;
     } else {
       const st = e.sellAt==null ? "" : p==null ? "" : p >= e.sellAt ? `<span class="thit">🎯 At your sell price</span>` : `<span class="tmiss">${money(e.sellAt - p)} below your sell price</span>`;
-      tgt = `<div class="tgtrow"><div class="field mini"><span class="lbl">Sell at $</span><input id="sellIn" inputmode="decimal" maxlength="8" value="${e.sellAt!=null?e.sellAt:""}" placeholder="${tm.aim?Math.round(tm.aim):"optional"}"></div><div class="field mini fee"><span class="lbl">My fees %</span><input id="feeIn" inputmode="decimal" maxlength="4" value="${S.fee||""}" placeholder="0"></div>${st}</div>`;
+      tgt = `<div class="tgtrow"><div class="field mini"><span class="lbl">Sell at $</span><input id="sellIn" inputmode="decimal" maxlength="8" value="${e.sellAt!=null?e.sellAt:""}" placeholder="${fs?.target ? Math.round(fs.target) : tm.aim?Math.round(tm.aim):"optional"}"></div><div class="field mini fee"><span class="lbl">My fees %</span><input id="feeIn" inputmode="decimal" maxlength="4" value="${S.fee||""}" placeholder="0"></div>${fs ? `<div class="field mini fee"><span class="lbl">Profit goal %</span><input id="goalIn" inputmode="decimal" maxlength="4" value="${e.goal ?? ""}" placeholder="${fs.rec ?? S.flipGoal ?? "Auto"}"></div>` : ""}${st}</div>${fs ? `<div class="help">Recommended goal ${fs.rec!=null ? fs.rec+"%" : "—"}: the rise from what you paid to near its 1-year high after fees, kept between 15% and 60%, plus 10% for out-of-print cards and top-tier Pokémon. Leave “Sell at” empty to use your goal.</div>` : ""}`;
     }
   }
   return `<div class="sec"><div class="sec-t"><h3>${owned ? "Should I sell?" : "Should I buy now?"}</h3>${tm.liq ? `<span class="liq ${tm.liq}" title="${esc(LIQ[tm.liq][1])}">${LIQ[tm.liq][0]}</span>` : ""}</div>
     <div class="timing ${cls}">
       <div class="tm-head"><span class="tm-pill ${cls}">${label}</span>${tm.stage ? `<span class="tm-stage">${esc(tm.stage.n)}</span>` : ""}${tm.score!=null ? `<span class="tm-meter"><i style="left:${Math.max(4,Math.min(96,tm.score))}%"></i></span>` : ""}</div>
       ${tm.reasons.length ? `<ul class="tm-why">${tm.reasons.map(r => `<li class="g${r.g>0?"p":r.g<0?"n":"z"}"><b>${ico(r.g)}</b><span>${esc(r.t)}</span>${r.pts ? `<em>${r.pts>0?"+":"−"}${Math.abs(r.pts)}</em>` : ""}</li>`).join("")}</ul>` : `<p class="tm-na">ChaseDeck needs about 6 weeks of price history for this card before it can rate the timing.</p>`}
-      ${owned && tm.aim && tm.rating!=="hold" ? `<p class="tm-aim">Aim to sell around <b>${money(tm.aim)}</b>${S.fee ? `, about <b>${money(tm.aim*(1-S.fee/100))}</b> after your ${S.fee}% fees` : ""}${e.paid!=null ? ` (you paid ${money(e.paid)})` : ""}.</p>` : ""}
+      ${owned && !fline && tm.aim && tm.rating!=="hold" ? `<p class="tm-aim">Aim to sell around <b>${money(tm.aim)}</b>${S.fee ? `, about <b>${money(tm.aim*(1-S.fee/100))}</b> after your ${S.fee}% fees` : ""}${e.paid!=null ? ` (you paid ${money(e.paid)})` : ""}.</p>` : ""}
       ${tm.score!=null ? `<p class="tm-foot">Score ${tm.score} out of 100, starting from 50. ${owned ? "65+ is a good time to sell, under 40 means hold." : "62+ is a great time to buy, under 42 means wait."} Rules tested on ChaseDeck's price history since 2024.</p>` : ""}
-      ${tgt}
+      ${fline}${tgt}
     </div></div>`;
 }
 function changeTxt(from, to){ if(from==null || to==null || !from) return ""; const d = (to-from)/from*100; return `${d>=0?"+":"−"}${Math.abs(d).toFixed(0)}%`; }
@@ -2119,7 +2336,7 @@ function detailHTML(c){
       <div class="sec"><div class="sec-t"><h3>I want it</h3></div>
         <div class="chips" style="flex-wrap:wrap">${GRADES.map(g => `<button class="chip ${want===g?"on":""}" data-want="${g}">${g==="Raw"?"Raw / ungraded":g}</button>`).join("")}</div></div>
       <div class="sec"><div class="sec-t"><h3>Folders</h3></div>
-        <div class="wrapchips">${S.folders.filter(f => f.type==="manual").map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-dfold="${f.id}">${f.emoji} ${esc(f.name)}</button>`).join("")}<button class="fchip sm add" data-act="newFolderFromCard">＋ New folder</button></div>
+        <div class="wrapchips">${orderedManual().map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-dfold="${f.id}">${f.emoji} ${esc(folderLabel(f))}</button>`).join("")}<button class="fchip sm add" data-act="newFolderFromCard">＋ New folder</button></div>
         ${S.folders.some(f => f.type==="smart" && inFolder(e,f)) ? `<div class="help">Also shows in: ${S.folders.filter(f => f.type==="smart" && inFolder(e,f)).map(f => f.emoji+" "+esc(f.name)).join(", ")} (automatic)</div>` : ""}</div>
       <div class="sec"><div class="toggle-row" data-act="got"><div><div class="t">Got it!</div><div class="d">Mark as owned. Owned cards can go in folders like PC or To flip.</div></div><div class="switch ${e.got?"on":""}"></div></div>
         ${e.got ? `<div class="paidrow"><div class="field mini"><span class="lbl">I paid $</span><input id="paidIn" inputmode="decimal" maxlength="8" value="${e.paid!=null?e.paid:""}" placeholder="optional"></div>${e.paid!=null && priceOf(c.id)!=null ? `<span class="gainpill ${priceOf(c.id)>=e.paid?"pos":"neg"}">${priceOf(c.id)>=e.paid?"+":"−"}${money(Math.abs(priceOf(c.id)-e.paid))} (${changeTxt(e.paid, priceOf(c.id))})</span>` : ""}</div>` : ""}</div>
@@ -2152,6 +2369,7 @@ function wireNote(){
   const num2 = v => { const n = parseFloat(String(v).replace(/[^0-9.]/g,"")); return isFinite(n) && n>0 ? Math.min(n,1e7) : null; };
   const ti = $("#tgtIn"); if(ti) ti.onchange = () => { const e=S.chase[detailId]; if(!e) return; e.target = num2(ti.value); saveChase(); rerenderDetail(); updateTargetBadge(); };
   const si = $("#sellIn"); if(si) si.onchange = () => { const e=S.chase[detailId]; if(!e) return; e.sellAt = num2(si.value); saveChase(); rerenderDetail(); updateTargetBadge(); };
+  const gi = $("#goalIn"); if(gi) gi.onchange = () => { const e=S.chase[detailId]; if(!e) return; const v = num2(gi.value); e.goal = v!=null && v<=500 ? v : null; saveChase(); rerenderDetail(); };
   const fi = $("#feeIn"); if(fi) fi.onchange = () => { const f = num2(fi.value); S.fee = f!=null && f>=0 && f<=50 ? f : 0; LS.set("fee", S.fee); rerenderDetail(); };
   const pi = $("#paidIn"); if(pi) pi.onchange = () => { const e=S.chase[detailId]; if(!e) return; const v = parseFloat(pi.value.replace(/[^0-9.]/g,"")); e.paid = isFinite(v) && v>=0 ? Math.min(v,1e7) : null; saveChase(); rerenderDetail(); };
 }
@@ -2294,7 +2512,7 @@ document.addEventListener("click", e => {
     const k = t.dataset.sel;
     if(k==="done") return toggleSelect(false);
     if(k==="folder") return openFolderPicker();
-    if(k==="unfolder"){ const fid = S.listFolder; for(const id of sel.ids){ const e=S.chase[id]; if(e) e.folders = e.folders.filter(x => x!==fid); } saveChase(); const n=sel.ids.size; toggleSelect(false); toast(ICON.check, `Removed ${n} card${n===1?"":"s"}`); return; }
+    if(k==="unfolder"){ const fid = S.listFolder; for(const id of sel.ids){ const e=S.chase[id]; if(e) e.folders = e.folders.filter(x => x!==fid && folderById(x)?.parent!==fid); } saveChase(); const n=sel.ids.size; toggleSelect(false); toast(ICON.check, `Removed ${n} card${n===1?"":"s"}`); return; }
     if(k==="got"){ for(const id of sel.ids){ const e=S.chase[id]; if(e) e.got = true; } saveChase(); const n=sel.ids.size; toggleSelect(false); toast(ICON.check, `Marked ${n} as owned`); return; }
     return;
   }
@@ -2307,7 +2525,9 @@ document.addEventListener("click", e => {
   if(a==="filters") openFilters();
   if(a==="swipePicks") startPicksDeck();
   if(a==="newFolder") openFolderEditor(null);
+  if(a==="newSub") openFolderEditor(null, t.dataset.root);
   if(a==="editFolder") openFolderEditor(S.listFolder);
+  if(a==="surprise") surpriseMe();
   if(a==="select") toggleSelect(!sel.on);
   if(a==="exitPicks") buildPool();
   if(a==="list") setView("list");
@@ -2315,6 +2535,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("click", e => { if(e.target.closest("#openExport")) openExport(); });
 $("#openFilters").onclick = openFilters;
+$("#openSurprise").onclick = surpriseMe;
 $("#openHelp").onclick = () => openHelp(false);
 $("#btnPass").onclick = () => act("pass");
 $("#btnChase").onclick = () => act("chase");
