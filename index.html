@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QFveJw7xKx7B5V1eqhVHSl22HE18iOYiapIHM5UGQeA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rwJtSyUOt/i0Y+nh3aV/2JmHfaIwh8IMZheGVsDBXs8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -64,6 +64,9 @@ img{user-select:none;-webkit-user-drag:none}
 .brand-name{font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.02em;line-height:1}
 .brand-name span{background:var(--holo);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holoShift 8s linear infinite}
 .brand-sub{font-size:11px;color:var(--ink-3);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.brand{min-width:0}
+@media (max-width:420px){ .topbar{padding-left:14px;padding-right:14px} .topbar > div:last-child{gap:6px!important} .topbar .icon-btn{width:38px;height:38px;border-radius:12px} .brand{gap:8px} .brand-logo{width:34px;height:34px} .brand-name{font-size:20px} .brand-sub{display:none} }
+@media (max-width:350px){ .brand-name{font-size:17px} .topbar .icon-btn{width:35px;height:35px} }
 .icon-btn{position:relative;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .15s,background .2s}
 .icon-btn:active{transform:scale(.92)}
 .icon-btn svg{width:20px;height:20px}
@@ -507,6 +510,14 @@ img{user-select:none;-webkit-user-drag:none}
 .tl.wait{background:rgba(255,77,109,.14);color:#ff9fb1}
 .tl.hit{background:rgba(255,190,90,.2);color:#ffd27a}
 .subrow{margin:-4px -18px 12px;padding:2px 18px}
+.sres-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sres{display:flex;gap:12px;text-align:left;padding:8px;border-radius:16px;background:var(--glass);border:1px solid var(--line);width:100%}
+.sres .pthumb{width:52px;flex-shrink:0}
+.sres .pname .tl{margin-left:4px;vertical-align:2px}
+.sres-t{font-size:10.5px;color:var(--ink-3);font-weight:700;margin-left:4px}
+.list-search{margin-bottom:10px;height:44px;position:relative}
+.lq-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:9px;color:var(--ink-3)}
+.lq-x svg{width:16px;height:16px}
 .subrow .fchip{height:30px;font-size:12px;border-radius:10px}
 .mp{margin-top:14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 12%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--fc) 35%,var(--line))}
 .mp-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -572,6 +583,7 @@ kbd{font-family:inherit;font-size:10.5px;padding:1px 6px;border-radius:5px;borde
     </div>
     <div style="display:flex;gap:8px">
     <button class="icon-btn" id="openHelp" aria-label="How it works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17.2v.01"/></svg></button>
+    <button class="icon-btn" id="openSearch" aria-label="Find a card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     <button class="icon-btn" id="openSurprise" aria-label="Surprise me: random filters"><span style="font-size:19px;line-height:1">🎲</span></button>
     <button class="icon-btn" id="openFilters" aria-label="Deck filters">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
@@ -1771,6 +1783,8 @@ function openFolderPicker(){
 function chaseEntriesFor(fid){ return sortEntries(folderEntries(fid)); }
 function chaseEntries(){
   let arr = folderEntries(S.listFolder);
+  const qt = sKey(S.listQ || "").split(" ").filter(Boolean);
+  if(qt.length) arr = arr.filter(e => { const k = sKey([e.card.name, e.card.setName, e.card.number, e.card.artist, e.card.rarity, e.card.series].join(" ")); return qt.every(t => k.includes(t)); });
   if(S.listFilter==="hunting") arr = arr.filter(e => !e.got);
   else if(S.listFilter==="got") arr = arr.filter(e => e.got);
   return sortEntries(arr);
@@ -1827,7 +1841,7 @@ function renderList(soft){
       </div>
       <div class="bar"><i style="width:${pct}%"></i></div>
     </div>`;
-  const emptyMsg = !Object.keys(S.chase).length ? "Swipe right on cards you love and they’ll land here."
+  const emptyMsg = S.listQ ? `No cards here match “${esc(S.listQ)}”.` : !Object.keys(S.chase).length ? "Swipe right on cards you love and they’ll land here."
     : F && !all.length ? (F.type==="manual" ? "Open a card and tap this folder under “Folders”, or use Select to add several at once." : "No cards in your list match this rule yet.")
     : S.listFilter==="got" ? "Tap a card and mark it “Got it” when it lands in your binder." : S.listFilter==="hunting" ? "Nothing left to hunt here." : "Nothing here yet.";
   sc.innerHTML = `
@@ -1836,6 +1850,7 @@ function renderList(soft){
     ${hero}
     ${F && ROOTS.includes(F.id) ? monthlyHTML(F) : ""}
     <div class="controls">
+      <div class="field list-search">${ICON.search}<input id="listQ" maxlength="60" placeholder="Search ${F ? esc(F.name) : "your list"}: name, set, number, artist" value="${esc(S.listQ||"")}" autocomplete="off" enterkeyhint="search">${S.listQ ? `<button class="lq-x" data-act="clearListQ" aria-label="Clear search">${ICON.x}</button>` : ""}</div>
       <div class="seg" id="listSeg">
         <button data-f="hunting" class="${S.listFilter==="hunting"?"on":""}">Hunting · ${hunting.length}</button>
         <button data-f="got" class="${S.listFilter==="got"?"on":""}">Got it · ${got.length}</button>
@@ -1851,6 +1866,8 @@ function renderList(soft){
     <div style="height:${sel.on?70:0}px"></div>
   `;
   sc.scrollTop = keep; wireMonthly();
+  const lq = $("#listQ"); if(lq) lq.oninput = () => { const pos = lq.selectionStart; S.listQ = lq.value; renderList(true);
+    const n = $("#listQ"); if(n){ n.focus({preventScroll:true}); n.setSelectionRange(pos, pos); } };
   const fr = sc.querySelector(".frow-chips .fchip.on"); if(fr && !soft) fr.scrollIntoView({inline:"center", block:"nearest"});
   wireImgs(sc);
 }
@@ -1886,6 +1903,7 @@ function closeSheet(){
   const k = sheetKind; sheetKind = null;
   if(k==="filters" && sheetDirty){ sheetDirty=false; applyFilterDraft(); }
   if(k==="detail" && S.view==="list") renderList(true);
+  if(k==="detail" && searchReturn){ searchReturn = false; setTimeout(() => { if(!sheetKind) openSearch(true); }, 320); }
 }
 scrim.onclick = closeSheet;
 function wireSheetDrag(){
@@ -2067,7 +2085,11 @@ sheet.addEventListener("click", e => {
   }
   if(sheetKind==="export") return exportClick(t);
   if(sheetKind==="help" && t.dataset.act==="close") return closeSheet();
+  if(sheetKind==="search" && t.dataset.act==="close"){ searchReturn = false; return closeSheet(); }
 });
+sheet.addEventListener("click", e => { const b = e.target.closest("[data-sres],[data-stip]"); if(!b || sheetKind!=="search") return;
+  if(b.dataset.stip){ const q = $("#searchQ"); q.value = b.dataset.stip; S.searchQ = q.value; renderSearchResults(); q.focus(); return; }
+  openSearchResult(b.dataset.sres); });
 function refreshSeriesLabels(){
   const sel = new Set(draft.sets);
   document.querySelectorAll("#fBody [data-series]").forEach(b => { const ids = S.sets.filter(s=>s.series===b.dataset.series).map(s=>s.id); const on = ids.every(id=>sel.has(id)); if(b.classList.contains("chip")) b.classList.toggle("on", on); else b.textContent = on?"Clear":"All"; });
@@ -2077,7 +2099,7 @@ function refreshSeriesLabels(){
 
 /* ---- detail ---- */
 let detailId = null;
-function findCard(id){ return S.chase[id]?.card || S.pool.find(c => c.id===id) || S.cands.find(c => c.id===id) || S.picksCards[id] || null; }
+function findCard(id){ return S.chase[id]?.card || S.pool.find(c => c.id===id) || S.cands.find(c => c.id===id) || S.picksCards[id] || searchCards[id] || null; }
 function buyLinks(c, want){
   const p = S.prices[c.id];
   const base = `${c.name} ${c.setName} ${c.number}`;
@@ -2096,6 +2118,71 @@ function openDetail(id){
   openSheet("detail", detailHTML(c));
   const t = sheet.querySelector(".detail-hero .tcg"); if(t) wireTilt(t);
   wireNote();
+}
+/* ---------- find a card: prices/_search.json (every English card, rebuilt with the daily price job) ---------- */
+const searchCards = {}; let searchIdx = null, searchP = null, searchReturn = false, searchT = 0;
+const sKey = x => String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const RARITY_ALIAS = {"Special Illustration Rare":"sir alt art","Illustration Rare":"ir art","Hyper Rare":"gold secret","Rare Secret":"secret gold","Rare Rainbow":"rainbow secret","Rare Holo":"holo","Rare Ultra":"ultra full art","Ultra Rare":"ultra full art","Double Rare":"ex","Rare Holo VMAX":"vmax","Rare Holo V":"v","Rare Holo GX":"gx","Rare Holo EX":"ex","Shiny Rare":"shiny","Shiny Ultra Rare":"shiny","Rare Shiny":"shiny","Rare Shiny GX":"shiny gx","Amazing Rare":"amazing","Rare Shining":"shining","Rare Holo Star":"gold star","Mega Hyper Rare":"gold mega","MEGA_ATTACK_RARE":"mega attack"};
+function loadSearchIndex(){
+  if(!searchP) searchP = fetch("prices/_search.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : null).then(d => {
+    if(!d || !Array.isArray(d.cards)) throw new Error("no index");
+    const sets = d.sets && typeof d.sets==="object" ? d.sets : {};
+    return (searchIdx = d.cards.filter(r => Array.isArray(r) && /^[A-Za-z0-9._-]{1,40}$/.test(r[0]||"") && typeof r[1]==="string").slice(0, 60000).map(r => {
+      const id = r[0], sid = id.slice(0, id.lastIndexOf("-")), st = Array.isArray(sets[sid]) ? sets[sid] : [], name = str(r[1], 80), number = str(r[2], 12), rarity = str(r[3], 40);
+      const img = r[5]===1 ? `https://images.scrydex.com/pokemon/${encodeURIComponent(id)}/small` : typeof r[5]==="string" ? safeImg(r[5]) : `https://images.pokemontcg.io/${encodeURIComponent(sid)}/${encodeURIComponent(number)}.png`;
+      return {id, name, number, rarity, tracked:r[4]===1, setId:sid, setName:str(st[0], 60) || sid, series:str(st[1], 40), release:/^\d{4}\/\d{2}\/\d{2}$/.test(st[2]||"") ? st[2] : "1999/01/01", img,
+        nk:sKey(name), key:sKey([name, st[0], st[1], number, rarity, RARITY_ALIAS[rarity] || ""].join(" "))};
+    }));
+  }).catch(() => { searchP = null; return null; });
+  return searchP;
+}
+function searchCardsFor(q){
+  const toks = sKey(q).split(" ").filter(Boolean); if(!toks.length || !searchIdx) return [];
+  const out = [];
+  for(const c of searchIdx){
+    if(!toks.every(t => c.key.includes(t))) continue;
+    let sc = c.tracked ? 40 : 0;
+    if(c.nk === toks.join(" ")) sc += 30; else if(c.nk.startsWith(toks[0])) sc += 15;
+    if(toks.includes(sKey(c.number))) sc += 25;
+    if(S.chase[c.id]) sc += 5;
+    out.push([sc, c]);
+  }
+  out.sort((a, b) => b[0] - a[0] || b[1].release.localeCompare(a[1].release));
+  return out.slice(0, 40).map(x => x[1]);
+}
+function openSearch(back){
+  openSheet("search", `<div class="sheet-head"><h2>Find a card</h2><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
+    <div class="sheet-body"><div class="field">${ICON.search}<input id="searchQ" maxlength="60" placeholder="Card name, set or number: Fossil Gengar, Umbreon VMAX…" value="${esc(back ? S.searchQ || "" : "")}" autocomplete="off" enterkeyhint="search"></div>
+    <div id="searchRes" class="sres-list"></div></div>`);
+  if(!back) S.searchQ = "";
+  const q = $("#searchQ");
+  q.oninput = () => { S.searchQ = q.value; clearTimeout(searchT); searchT = setTimeout(renderSearchResults, 120); };
+  setTimeout(() => q.focus(), 60);
+  renderSearchResults();
+  if(!searchIdx) loadSearchIndex().then(() => { if(sheetKind==="search") renderSearchResults(); });
+}
+function renderSearchResults(){
+  const box = $("#searchRes"); if(!box) return; const q = (S.searchQ || "").trim();
+  if(!searchIdx){ box.innerHTML = `<p class="mp-empty">${searchP ? "Loading every card…" : "Search isn't available right now. Check your connection and try again."}</p>`; if(!searchP) loadSearchIndex().then(() => sheetKind==="search" && renderSearchResults()); return; }
+  if(!q){ box.innerHTML = `<p class="mp-empty">Search all ${searchIdx.length.toLocaleString()} English cards. Try:</p><div class="wrapchips" style="margin-top:8px">${["Fossil Gengar","Umbreon VMAX","Charizard 151","Jungle Jolteon","Lugia rainbow","Pikachu sir"].map(t => `<button class="chip" data-stip="${esc(t)}">${esc(t)}</button>`).join("")}</div>`; return; }
+  const res = searchCardsFor(q);
+  if(!res.length){ box.innerHTML = `<p class="mp-empty">No cards match “${esc(q)}”. Try fewer words, or the set name.</p>`; return; }
+  box.innerHTML = res.map(c => `<button class="sres" data-sres="${esc(c.id)}"><div class="pthumb">${c.img ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ""}</div>
+    <div class="pbody"><div class="pname">${esc(c.name)}${S.chase[c.id] ? ` <span class="tl ${S.chase[c.id].got ? "good" : "hit"}">${S.chase[c.id].got ? "Owned" : "On your list"}</span>` : ""}</div>
+    <div class="pset">${esc(c.setName)} · #${esc(c.number)}${c.rarity ? " · " + esc(c.rarity.replace("MEGA_ATTACK_RARE","Mega Attack Rare")) : ""}</div>
+    <div class="pnums"><b data-price-for="${esc(c.id)}">${money(priceOf(c.id))}</b>${c.tracked ? ` <span class="sres-t">price tracked daily</span>` : ""}</div></div></button>`).join("")
+    + (res.length===40 ? `<p class="mp-note">Showing the top 40. Add a set name or number to narrow it down.</p>` : "");
+  wireImgs(box);
+  fetchPrices(res.slice(0, 20).map(c => c.id));
+}
+async function openSearchResult(id){
+  const hit = searchIdx?.find(c => c.id===id); if(!hit) return;
+  if(!findCard(id)){
+    let card = null;
+    try{ if(S.setMap[hit.setId]) card = (await loadSetCards(hit.setId)).find(c => c.id===id) || null; }catch{}
+    searchCards[id] = card || {id, name:hit.name, number:hit.number, rarity:hit.rarity, artist:"", img:hit.img, imgL:hit.img, setId:hit.setId, setName:hit.setName, series:hit.series, release:hit.release, setTotal:null, supertype:"", n:parseInt(hit.number,10)||0, dex:[]};
+  }
+  searchReturn = true; closeSheet(); setTimeout(() => openDetail(id), 300);
 }
 /* ---------- buy / sell timing (Claude's rules, from ChaseDeck price history) ----------
    Every factor adds or removes points from 50. The rules come from Claude's market research
@@ -2701,6 +2788,7 @@ document.addEventListener("click", e => {
   if(a==="newSub") openFolderEditor(null, t.dataset.root);
   if(a==="editFolder") openFolderEditor(S.listFolder);
   if(a==="surprise") surpriseMe();
+  if(a==="clearListQ"){ S.listQ = ""; renderList(true); }
   if(a==="select") toggleSelect(!sel.on);
   if(a==="exitPicks") buildPool();
   if(a==="reswipe") startFolderDeck(S.listFolder);
@@ -2712,6 +2800,7 @@ document.addEventListener("click", e => {
 document.addEventListener("click", e => { if(e.target.closest("#openExport")) openExport(); });
 $("#openFilters").onclick = openFilters;
 $("#openSurprise").onclick = surpriseMe;
+$("#openSearch").onclick = () => openSearch();
 $("#openHelp").onclick = () => openHelp(false);
 $("#btnPass").onclick = () => act("pass");
 $("#btnChase").onclick = () => act("chase");
