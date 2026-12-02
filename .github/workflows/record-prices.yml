@@ -23,6 +23,8 @@ jobs:
           python-version: "3.12"
       - name: Record today's prices
         run: python scripts/record_prices.py
+      - name: Update the card search index
+        run: python scripts/build_search_index.py || echo "Search index not updated today"
       - name: Save to repo
         run: |
           git config user.name "chasedeck-bot"
