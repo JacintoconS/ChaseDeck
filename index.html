@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rwJtSyUOt/i0Y+nh3aV/2JmHfaIwh8IMZheGVsDBXs8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A0FgIXFl6Lcda1zYH5wf6vxj2iyl7+2nEqZKq5IlD38='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -356,6 +356,7 @@ img{user-select:none;-webkit-user-drag:none}
 .srcs a,.srcs span{font-size:12px;font-weight:700;color:#c4b2ff;text-decoration:none;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.06)}
 .picks-hero .total{margin-top:8px}
 .picklist{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.tier-seg{margin:2px 0 12px}
 .pickrow{display:flex;gap:12px;text-align:left;padding:10px;border-radius:18px;background:var(--glass);border:1px solid var(--line);animation:tileIn .45s cubic-bezier(.2,.8,.2,1) both;transition:transform .15s}
 .pickrow:active{transform:scale(.98)}
 .pthumb{width:74px;flex-shrink:0;aspect-ratio:63/88;border-radius:7px;overflow:hidden;background:#1b1830;box-shadow:0 10px 20px -10px rgba(0,0,0,.9)}
@@ -1323,7 +1324,7 @@ function renderMeta(){
     const F = folderById(S.reswipe?.fid);
     $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill pickpill" data-act="exitFolder">🔁 Reswiping ${esc(F?.name || "folder")} <span aria-hidden="true">✕</span></button>`;
   } else if(S.deckMode === "picks"){
-    $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill pickpill" data-act="exitPicks">✦ Claude's picks <span aria-hidden="true">✕</span></button>`;
+    $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill pickpill" data-act="exitPicks">✦ Claude's picks${S.picksTier!=="all" ? " · " + TIERS[S.picksTier] : ""} <span aria-hidden="true">✕</span></button>`;
   } else {
     if(S.surprise?.label){ $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill" data-act="filters">🎲 ${esc(S.surprise.label)}</button><button class="pill" data-act="surprise" aria-label="Reroll">🎲 Reroll</button>`; }
     else {
@@ -1540,9 +1541,15 @@ async function preparePicks(){
   await fetchPrices(all.map(p => p.id).filter(id => S.picksCards[id]));
   if(S.view==="picks") renderPicks(true);
 }
-function trackRecord(){
+/* pick tiers: by the price on the day of the call (or today's price if a pick has none), so cards don't jump tiers */
+const TIER_CUT = 50;
+const TIERS = {all:"All", low:"Under $50", high:"$50+"};
+S.picksTier = ["all","low","high"].includes(LS.get("picksTier","all")) ? LS.get("picksTier","all") : "all";
+const pickTier = p => { const v = p.price ?? S.prices[p.id]?.p; return v==null ? "high" : v < TIER_CUT ? "low" : "high"; };
+const inTier = (p, t) => t==="all" || pickTier(p)===t;
+function trackRecord(tier){
   const seen = new Set();
-  const all = [...(S.picks?.picks||[]), ...(S.picks?.history||[])].filter(p => { const k = p.id+"|"+p.date; if(seen.has(k) || !p.price || p.call==="hold") return false; seen.add(k); return true; });
+  const all = [...(S.picks?.picks||[]), ...(S.picks?.history||[])].filter(p => { const k = p.id+"|"+p.date; if(seen.has(k) || !p.price || p.call==="hold" || !inTier(p, tier||"all")) return false; seen.add(k); return true; });
   let n = 0, wins = 0, sum = 0;
   for(const p of all){ const now = S.prices[p.id]?.p; if(now==null) continue; const d = (now - p.price) / p.price; const bull = p.call==="buy" || p.call==="dip"; n++; sum += bull ? d : -d; if(bull ? d > 0 : d < 0) wins++; }
   return {n, wins, avg: n ? sum/n : 0};
@@ -1551,9 +1558,10 @@ function renderPicks(soft){
   const sc = $("#picksScroll"); const keep = sc.scrollTop; const P = S.picks;
   const head = `<div class="list-head"><h1>Claude's picks</h1></div>`;
   if(!P){ sc.innerHTML = head + `<div class="list-empty"><div class="loader-card" style="margin:20px auto"></div></div>`; return; }
-  const tr = trackRecord();
+  const T = S.picksTier, tr = trackRecord(T), shown = P.picks.filter(p => inTier(p, T));
   const upd = P.updated ? new Date(P.updated+"T12:00:00").toLocaleDateString(undefined,{month:"short",day:"numeric"}) : null;
-  const rows = P.picks.map((p,i) => {
+  const tierSeg = P.picks.length ? `<div class="seg tier-seg">${Object.entries(TIERS).map(([k,l]) => `<button data-ptier="${k}" class="${T===k?"on":""}">${l} · ${P.picks.filter(p => inTier(p, k)).length}</button>`).join("")}</div>` : "";
+  const rows = shown.map((p,i) => {
     const c = S.picksCards[p.id], C = CALLS[p.call], now = S.prices[p.id]?.p;
     return `<button class="pickrow" data-open="${esc(p.id)}" style="${soft?"animation:none":`animation-delay:${Math.min(i,10)*40}ms`}">
       <div class="pthumb">${c ? `<img src="${esc(c.img)}" alt="" loading="lazy">` : ""}</div>
@@ -1565,26 +1573,26 @@ function renderPicks(soft){
         <div class="pnums">${p.price!=null?`Called <b>${money(p.price)}</b>`:""}${now!=null?` · Now <b>${money(now)}</b> <span class="${p.price && now>=p.price?"pos":"neg"}">${changeTxt(p.price, now)}</span>`:""}</div>
       </div></button>`;
   }).join("");
-  sc.innerHTML = head + `
+  sc.innerHTML = head + tierSeg + `
     <div class="hero picks-hero">
       <div class="eyebrow">${upd ? "Updated "+esc(upd) : "Weekly AI research"}</div>
-      <div class="total" style="font-size:30px">${P.picks.length ? `${P.picks.length} card${P.picks.length===1?"":"s"} to watch` : "First picks coming soon"}</div>
+      <div class="total" style="font-size:30px">${P.picks.length ? `${shown.length} card${shown.length===1?"":"s"} to watch` : "First picks coming soon"}</div>
       <div class="note">${esc(P.note || "Claude researches the market each week and picks cards worth targeting.")}</div>
       <div class="hero-stats">
         <div class="stat"><b>${tr.n ? Math.round(tr.wins/tr.n*100)+"%" : "—"}</b><span>Hit rate</span></div>
         <div class="stat"><b>${tr.n ? (tr.avg>=0?"+":"−")+Math.abs(tr.avg*100).toFixed(1)+"%" : "—"}</b><span>Avg move</span></div>
-        <div class="stat"><b>${tr.n}</b><span>Calls tracked</span></div>
+        <div class="stat"><b>${tr.n}</b><span>${T==="all" ? "Calls tracked" : TIERS[T] + " calls"}</span></div>
       </div>
-      ${P.picks.length ? `<button class="btn primary block" style="margin-top:16px" data-act="swipePicks">✦ Swipe these picks</button>` : ""}
+      ${shown.length ? `<button class="btn primary block" style="margin-top:16px" data-act="swipePicks">✦ Swipe ${T==="all" ? "these" : TIERS[T]} picks</button>` : ""}
     </div>
-    ${P.picks.length ? `<div class="picklist">${rows}</div>` : `<div class="list-empty"><p style="margin:0">${P.offline ? "Picks load when the app is opened from its web link." : "Check back soon. Every pick will show the price on the day it was called, so you can see how the calls hold up."}</p></div>`}
+    ${P.picks.length ? (shown.length ? `<div class="picklist">${rows}</div>` : `<div class="list-empty"><p style="margin:0">No ${esc(TIERS[T])} picks this week.</p></div>`) : `<div class="list-empty"><p style="margin:0">${P.offline ? "Picks load when the app is opened from its web link." : "Check back soon. Every pick will show the price on the day it was called, so you can see how the calls hold up."}</p></div>`}
     <div class="help" style="text-align:center;margin:18px 6px 0">Picks are AI research based on public market data and reports. They can be wrong. Not financial advice.</div>`;
   sc.scrollTop = keep; wireImgs(sc);
 }
 async function startPicksDeck(){
   await preparePicks();
   const order = {high:0, medium:1, low:2};
-  const cards = S.picks.picks.slice().sort((a,b) => order[a.conf]-order[b.conf]).map(p => S.picksCards[p.id]).filter(Boolean);
+  const cards = S.picks.picks.filter(p => inTier(p, S.picksTier)).sort((a,b) => order[a.conf]-order[b.conf]).map(p => S.picksCards[p.id]).filter(Boolean);
   S.buildId++; S.deckMode = "picks"; S.pricing = {on:false, done:0, total:0};
   S.cands = cards; S.pool = cards.slice(); S.idx = 0; S.history = []; S.loading = false;
   setView("swipe"); renderAll(); ensurePrices();
@@ -2765,7 +2773,7 @@ function exportClick(t){
 /* ---------- global events ---------- */
 document.addEventListener("error", e => { const t=e.target; if(t && t.classList && t.classList.contains("setlogo")){ const sp=document.createElement("span"); sp.className="fallback"; sp.textContent=t.alt; t.replaceWith(sp); } }, true);
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-act],[data-open],[data-f],[data-s],[data-view],[data-folder],[data-sel]");
+  const t = e.target.closest("[data-act],[data-open],[data-f],[data-s],[data-view],[data-folder],[data-sel],[data-ptier]");
   if(!t || sheet.contains(t) || $("#fbar").contains(t)) return;
   if(t.dataset.folder){ S.listFolder = t.dataset.folder; LS.set("listFolder", S.listFolder); if(S.listFolder!=="all"){ S.listFilter="all"; } $("#listScroll").scrollTop = 0; return renderList(); }
   if(t.dataset.sel){
@@ -2777,6 +2785,7 @@ document.addEventListener("click", e => {
     return;
   }
   if(t.dataset.open && sel.on){ const id=t.dataset.open; sel.ids.has(id) ? sel.ids.delete(id) : sel.ids.add(id); t.classList.toggle("picked"); renderSelBar(); return; }
+  if(t.dataset.ptier){ S.picksTier = t.dataset.ptier; LS.set("picksTier", S.picksTier); return renderPicks(true); }
   if(t.dataset.view) return setView(t.dataset.view);
   if(t.dataset.open) return openDetail(t.dataset.open);
   if(t.dataset.f){ S.listFilter = t.dataset.f; LS.set("listFilter", S.listFilter); return renderList(); }
