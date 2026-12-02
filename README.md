@@ -23,7 +23,7 @@ Swipe through Pokémon cards to build your chase list, like a dating app for you
 - **Monthly picks.** Once PC or To flip has 8+ cards with 6 weeks of price history, it shows up to 10 cards that score as good buys this month, each with a max buy price. The list is set on the 1st, can be limited to an optional monthly budget, and can be empty if nothing is a good buy. To flip also shows cards to sell this month with a sell target, what you keep after fees, and a recommended profit goal you can override.
 - **Surprise me.** The 🎲 button rolls random filters (an era or random sets, sometimes a generation, Pokémon group or price band) for people who just want to swipe. Your minimum price is kept; tap Reroll for a new mix.
 - **Collection tracking.** Mark cards as owned, record what you paid, and see your gain at market price.
-- **Chase list.** See the total left to chase, sort by priority, price, set or name, and mark cards as acquired.
+- **Chase list.** See the total left to chase, sort by priority, price, set or name, filter by rarity, and mark cards as acquired. Sorting and filtering keep your place in the list.
 - **Graded or raw.** Set the version you want for each card (Raw, PSA 10, PSA 9, BGS 9.5, CGC 10).
 - **Buy links.** Jump straight to TCGplayer, eBay listings, eBay sold comps and PriceCharting.
 - **Export.** Copy your list as text or CSV, download a CSV, or move it between devices with a backup code.

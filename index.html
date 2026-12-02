@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A0FgIXFl6Lcda1zYH5wf6vxj2iyl7+2nEqZKq5IlD38='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WbaE7I5DzD9eknCuExXzxIB7oEbCnWuL/1X5le9aALw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -890,7 +890,11 @@ function saveHist(){
   S.hist = keep; LS.set("hist", keep);
 }
 const withPr = ch => Object.fromEntries(Object.entries(ch).map(([k,e]) => [k, {...e, pr:e.prio, prio:undefined}]));
-const saveChase = () => LS.set("chase", withPr(S.chase));
+const saveChase = () => { clearTimeout(saveChaseT); saveChaseT = 0; LS.set("chase", withPr(S.chase)); };
+let saveChaseT = 0; const saveChaseSoon = () => { if(!saveChaseT) saveChaseT = setTimeout(saveChase, 1500); };
+addEventListener("pagehide", () => { if(saveChaseT) saveChase(); });
+/* background updates (price files and prices arriving) redraw the list at most once every 250 ms instead of once per file */
+let rlT = 0; const queueRenderList = () => { if(S.view!=="list" || rlT) return; rlT = setTimeout(() => { rlT = 0; if(S.view==="list" && !sel.on) renderList(true); }, 250); };
 const saveDecisions = () => LS.set("decisions", S.decisions);
 /* passed cards: when you passed and at what price, so they can come back when something changes */
 S.passInfo = (() => { const raw = LS.get("passInfo", {}), out = {}; if(raw && typeof raw==="object") for(const [k,v] of Object.entries(raw).slice(0,50000)) if(/^[A-Za-z0-9._-]{1,40}$/.test(k) && Array.isArray(v) && Number.isInteger(v[0]) && v[0]>19000 && v[0]<40000) out[k] = [v[0], num(v[1])]; return out; })();
@@ -1244,7 +1248,7 @@ function refreshPrices(){
   refreshSignals();
   // keep chase snapshots fresh
   let ch=false; for(const id in S.chase){ const p=S.prices[id]; if(p && p.p!=null && S.chase[id].card.price!==p.p){ S.chase[id].card.price=p.p; S.chase[id].card.tcgUrl=p.url||S.chase[id].card.tcgUrl; ch=true; } }
-  if(ch){ saveChase(); if(S.view==="list") renderList(true); }
+  if(ch){ saveChaseSoon(); queueRenderList(); }
 }
 
 /* ---------- image helper (progressive small → large) ---------- */
@@ -1499,7 +1503,7 @@ function setView(v){
   $("#viewSwipe").hidden = v!=="swipe"; $("#viewList").hidden = v!=="list"; $("#viewPicks").hidden = v!=="picks";
   $("#tabSwipe").classList.toggle("on", v==="swipe"); $("#tabList").classList.toggle("on", v==="list"); $("#tabPicks").classList.toggle("on", v==="picks");
   $("#brandSub").textContent = v==="swipe" ? "Swipe your grails" : v==="picks" ? "What to target now" : "Your hunt, organized";
-  if(v==="list"){ updateTargetBadge(); renderList(); fetchPrices(Object.keys(S.chase)).then(() => S.view==="list" && renderList(true)); [...new Set(Object.values(S.chase).map(e => e.card.setId))].forEach(id => loadShared(id).then(() => S.view==="list" && renderList(true))); }
+  if(v==="list"){ updateTargetBadge(); renderList(); fetchPrices(Object.keys(S.chase)).then(queueRenderList); [...new Set(Object.values(S.chase).map(e => e.card.setId))].forEach(id => loadShared(id).then(queueRenderList)); }
   if(v==="picks"){ renderPicks(); preparePicks(); }
 }
 
@@ -1669,7 +1673,12 @@ function ruleText(f){
     : r.kind==="target" ? "Cards at or below your max price, and owned cards at your sell price"
     : ({grail:"Cards marked 🔥 Grail", graded:"Cards you want graded", got:"Cards you own", hunting:"Cards you're still hunting"})[r.value];
 }
-function folderEntries(fid){ const f = fid==="all" ? null : folderById(fid); return Object.values(S.chase).filter(e => inFolder(e, f)); }
+let feMemo = null;
+function folderEntries(fid){
+  if(feMemo && feMemo.has(fid)) return feMemo.get(fid).slice();
+  const f = fid==="all" ? null : folderById(fid), out = Object.values(S.chase).filter(e => inFolder(e, f));
+  if(feMemo) feMemo.set(fid, out); return out.slice();
+}
 
 /* quick "Add to folder?" bar after a right swipe */
 let fbarTimer = null, fbarCard = null;
@@ -1789,12 +1798,14 @@ function openFolderPicker(){
 
 /* ---------- chase list ---------- */
 function chaseEntriesFor(fid){ return sortEntries(folderEntries(fid)); }
-function chaseEntries(){
+const rarLabel = r => (r||"Unknown").replace("MEGA_ATTACK_RARE","Mega Attack Rare");
+function chaseEntries(skipRarity){
   let arr = folderEntries(S.listFolder);
   const qt = sKey(S.listQ || "").split(" ").filter(Boolean);
   if(qt.length) arr = arr.filter(e => { const k = sKey([e.card.name, e.card.setName, e.card.number, e.card.artist, e.card.rarity, e.card.series].join(" ")); return qt.every(t => k.includes(t)); });
   if(S.listFilter==="hunting") arr = arr.filter(e => !e.got);
   else if(S.listFilter==="got") arr = arr.filter(e => e.got);
+  if(!skipRarity && S.listRarity && arr.some(e => e.card.rarity===S.listRarity)) arr = arr.filter(e => e.card.rarity===S.listRarity);
   return sortEntries(arr);
 }
 function sortEntries(arr){
@@ -1809,7 +1820,8 @@ function sortEntries(arr){
   };
   return arr.sort(sorters[S.listSort] || sorters.priority);
 }
-function renderList(soft){
+function renderList(soft){ feMemo = new Map(); try{ return renderListInner(soft); } finally { feMemo = null; } }
+function renderListInner(soft){
   const fid = S.listFolder, F = fid==="all" ? null : folderById(fid);
   const all = folderEntries(fid);
   const hunting = all.filter(e => !e.got), got = all.filter(e => e.got);
@@ -1820,6 +1832,9 @@ function renderList(soft){
   const paidOnes = got.filter(e => e.paid!=null && priceOf(e.card.id)!=null);
   const gain = paidOnes.reduce((t,e) => t + priceOf(e.card.id) - e.paid, 0);
   const items = chaseEntries();
+  const rc = new Map(); for(const e of chaseEntries(true)) rc.set(e.card.rarity, (rc.get(e.card.rarity)||0) + 1);
+  const rOn = S.listRarity && rc.has(S.listRarity) ? S.listRarity : "";
+  const rarChips = rc.size > 1 ? `<div class="chips rar-chips" style="margin-top:10px"><button class="chip ${rOn?"":"on"}" data-lrar="">All rarities</button>${[...rc.entries()].sort((a,b) => b[1]-a[1] || rarLabel(a[0]).localeCompare(rarLabel(b[0]))).map(([r,n]) => `<button class="chip ${rOn===r?"on":""}" data-lrar="${esc(r)}">${esc(rarLabel(r))} · ${n}</button>`).join("")}</div>` : "";
   const sc = $("#listScroll"); const keep = sc.scrollTop;
   const sorts = [["priority","Priority"],["priceDesc","Price ↓"],["priceAsc","Price ↑"],["newest","Newest"],["set","Set"],["name","A–Z"]];
   const chip = (id, icon, name, color, n) => `<button class="fchip ${fid===id?"on":""}" style="--fc:${color}" data-folder="${id}">${icon ? `<span>${icon}</span>` : ""}${esc(name)}<b>${n}</b></button>`;
@@ -1864,6 +1879,7 @@ function renderList(soft){
         <button data-f="got" class="${S.listFilter==="got"?"on":""}">Got it · ${got.length}</button>
         <button data-f="all" class="${S.listFilter==="all"?"on":""}">All · ${all.length}</button>
       </div>
+      ${rarChips}
       <div class="chips" style="margin-top:10px" id="sortChips">${sorts.map(([k,l]) => `<button class="chip ${S.listSort===k?"on":""}" data-s="${k}">${l}</button>`).join("")}</div>
     </div>
     ${items.length ? `<div class="grid">${items.map((e,i) => tileHTML(e,i,soft)).join("")}</div>` :
@@ -1876,7 +1892,7 @@ function renderList(soft){
   sc.scrollTop = keep; wireMonthly();
   const lq = $("#listQ"); if(lq) lq.oninput = () => { const pos = lq.selectionStart; S.listQ = lq.value; renderList(true);
     const n = $("#listQ"); if(n){ n.focus({preventScroll:true}); n.setSelectionRange(pos, pos); } };
-  const fr = sc.querySelector(".frow-chips .fchip.on"); if(fr && !soft) fr.scrollIntoView({inline:"center", block:"nearest"});
+  const fr = sc.querySelector(".frow-chips .fchip.on"); if(fr && !soft){ const row = fr.parentElement; row.scrollLeft = fr.offsetLeft - (row.clientWidth - fr.offsetWidth) / 2; }
   wireImgs(sc);
 }
 function tileHTML(e, i, soft){
@@ -2773,7 +2789,7 @@ function exportClick(t){
 /* ---------- global events ---------- */
 document.addEventListener("error", e => { const t=e.target; if(t && t.classList && t.classList.contains("setlogo")){ const sp=document.createElement("span"); sp.className="fallback"; sp.textContent=t.alt; t.replaceWith(sp); } }, true);
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-act],[data-open],[data-f],[data-s],[data-view],[data-folder],[data-sel],[data-ptier]");
+  const t = e.target.closest("[data-act],[data-open],[data-f],[data-s],[data-view],[data-folder],[data-sel],[data-ptier],[data-lrar]");
   if(!t || sheet.contains(t) || $("#fbar").contains(t)) return;
   if(t.dataset.folder){ S.listFolder = t.dataset.folder; LS.set("listFolder", S.listFolder); if(S.listFolder!=="all"){ S.listFilter="all"; } $("#listScroll").scrollTop = 0; return renderList(); }
   if(t.dataset.sel){
@@ -2788,8 +2804,9 @@ document.addEventListener("click", e => {
   if(t.dataset.ptier){ S.picksTier = t.dataset.ptier; LS.set("picksTier", S.picksTier); return renderPicks(true); }
   if(t.dataset.view) return setView(t.dataset.view);
   if(t.dataset.open) return openDetail(t.dataset.open);
-  if(t.dataset.f){ S.listFilter = t.dataset.f; LS.set("listFilter", S.listFilter); return renderList(); }
-  if(t.dataset.s){ S.listSort = t.dataset.s; LS.set("listSort", S.listSort); return renderList(); }
+  if(t.dataset.f){ S.listFilter = t.dataset.f; LS.set("listFilter", S.listFilter); return renderList(true); }
+  if(t.dataset.s){ S.listSort = t.dataset.s; LS.set("listSort", S.listSort); return renderList(true); }
+  if(t.dataset.lrar!==undefined){ S.listRarity = t.dataset.lrar || ""; return renderList(true); }
   const a = t.dataset.act;
   if(a==="filters") openFilters();
   if(a==="swipePicks") startPicksDeck();
