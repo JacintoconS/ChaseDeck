@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qk7ZpbflqdahGKKhvYegXD+KK6qK0sDyj13tWA7Wcek='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aE5x2TDqzWBDW18kdKyNSeXOg4p6hypCKhXSNc/8L1I='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -428,6 +428,15 @@ img{user-select:none;-webkit-user-drag:none}
 .fd-preview{--fc:#8b6cff;display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;font-family:var(--display);font-weight:800;font-size:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--fc) 30%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--fc) 50%,transparent)}
 .fd-emoji{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.1);flex-shrink:0}
 .emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ficon{width:1.15em;height:1.15em;flex-shrink:0;vertical-align:-.2em;overflow:visible;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--fc) 55%,transparent)) drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.ficon.big{width:1.5em;height:1.5em;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--fc) 65%,transparent)) drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.emo .ficon{width:26px;height:26px}
+.fd-emoji .ficon{width:26px;height:26px}
+.fd-preview .fd-emoji .ficon{width:30px;height:30px}
+.hero-ficon{display:inline-flex;vertical-align:middle;margin-right:2px}
+.hero-ficon .ficon{width:22px;height:22px}
+.fchip > span{display:inline-flex}
+.ti .ficon{width:18px;height:18px}
 .emo{height:46px;border-radius:13px;font-size:22px;background:var(--glass);border:1px solid var(--line)}
 .emo.on{background:rgba(139,108,255,.25);border-color:rgba(185,147,255,.7)}
 .colors{display:flex;gap:12px}
@@ -671,7 +680,55 @@ function cleanEntry(e){
     folders: Array.isArray(e.folders) ? [...new Set(e.folders.filter(f => typeof f==="string" && /^[a-z0-9]{1,12}$/.test(f)))].slice(0,30) : [], paid: num(e.paid), target: num(e.target), sellAt: num(e.sellAt), goal: (g => g!=null && g>=0 && g<=500 ? g : null)(num(e.goal)) };
 }
 const FOLDER_COLORS = ["#8b6cff","#3ef2b0","#ffb547","#4fd8ff","#ff6fb5","#ff4d6d"];
-const FOLDER_EMOJI = ["💎","💸","🔥","📈","⚠️","🎁","📦","⭐","❤️","🌙","⚡","🐉","👻","🌊","🍀","🏆","🎯","🧸"];
+/* ---------- folder icons: original holo-glow set drawn by Claude (24×24). The first 18 keep the old emoji as keys
+   so saved folders carry over. m = main shape (folder-color gradient + holo shine), then details:
+   l light fill · k dark fill · L light stroke · K dark stroke ---------- */
+const FICONS = {
+  "💎":{t:"💎", m:"M7 3h10l4 6-9 12L3 9z", d:[["L","M3 9h18M9 3 7.6 9 12 21l4.4-12L15 3"]]},
+  "💸":{t:"💸", m:"M4 7.5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z", d:[["l","M12 10.5a3 3 0 1 0 0 6 3 3 0 1 0 0-6z"],["L","M5 3.5h4M12 2.5h6M5.5 13.5h.01M18.5 13.5h.01"]]},
+  "🔥":{t:"🔥", m:"M12 2c1 3.5 5 5.5 5 10.5A5 5 0 0 1 12 22a5.5 5.5 0 0 1-5.5-5.5c0-2.5 1.3-3.9 2.5-5 .2 1.6.9 2.6 2 3 0-3.5-1-6.5 1-12.5z", d:[["l","M12 13c1.3 1.4 2.5 2.6 2.5 4.3A2.5 2.5 0 0 1 12 20a2.5 2.5 0 0 1-2.5-2.5c0-1.6 1.3-2.8 2.5-4.5z"]]},
+  "📈":{t:"📈", m:"M3 15h4v6H3zM10 11.5h4V21h-4zM17 8h4v13h-4z", d:[["L","M3 11 9 6l4 3 7-6M16 3h4v4"]]},
+  "⚠️":{t:"⚠️", m:"M10.3 3.9a2 2 0 0 1 3.4 0l8.2 14.2a2 2 0 0 1-1.7 3H3.8a2 2 0 0 1-1.7-3z", d:[["k","M11 8.5h2l-.4 6.2h-1.2zM12 16.3a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 1 0 0-2.6z"]]},
+  "🎁":{t:"🎁", m:"M3.5 8.5h17v4.5h-17zM4.5 13h15v8h-15z", d:[["L","M12 8.5V21M8.5 8.5C6 8.5 6 5 8 5s4 3.5 4 3.5 2-3.5 4-3.5 2 3.5-.5 3.5"]]},
+  "📦":{t:"📦", m:"M12 2 21 6.5v11L12 22 3 17.5v-11z", d:[["K","M3 6.5 12 11l9-4.5M12 11v11"],["L","M7.5 4.3l9 4.5"]]},
+  "⭐":{t:"⭐", m:"M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z", d:[["l","M12 7l1.2 2.6 2.8.4-2 1.9.5 2.8L12 13.3l-2.5 1.4.5-2.8-2-1.9 2.8-.4z"]]},
+  "❤️":{t:"❤️", m:"M12 21s-8.5-5.3-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.7 12 21 12 21z", d:[["L","M7 8.6a2.4 2.4 0 0 0-1.4 2.2"]]},
+  "🌙":{t:"🌙", m:"M14.5 2.5A9.5 9.5 0 1 0 21.5 17 7.5 7.5 0 0 1 14.5 2.5z", d:[["l","M18.5 4.5l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z"]]},
+  "⚡":{t:"⚡", m:"M13.5 2 4.5 13.5h6L9.5 22l10-12h-6.2z"},
+  "🐉":{t:"🐉", m:"M2.5 19C5 10 11 4.8 21.5 3.5c-1.2 2.2-1.4 4-.8 5.8-1.8-.9-3.6-.6-4.8.6 1.4 1 2 2.3 1.8 3.9-1.8-.9-3.6-.7-5 .6.9 1 1.3 2.2 1 3.6-2.6-1.3-6.1-1.3-11.2 1z", d:[["K","M2.5 19 21.5 3.5M2.5 19 16 9.9M2.5 19l9.5-4.7"]]},
+  "👻":{t:"👻", m:"M12 2.5a7.5 7.5 0 0 1 7.5 7.5v11l-2.5-2-2.5 2-2.5-2-2.5 2-2.5-2-2.5 2V10A7.5 7.5 0 0 1 12 2.5z", d:[["k","M7.6 10.8a1.5 1.8 0 1 0 3 0 1.5 1.8 0 1 0-3 0zM13.4 10.8a1.5 1.8 0 1 0 3 0 1.5 1.8 0 1 0-3 0z"]]},
+  "🌊":{t:"🌊", m:"M2 21v-8c3-1 4.5-6 9-8 4-1.6 7.5.5 8 3.5-1.6-.8-3.6-.6-4.5 1 2-.2 3.3.8 3.3 2.6-1.4-.4-2.6 0-3.3 1 2.5 1 4.7 1.2 7.5.4V21z", d:[["L","M2 17.5c2.5 0 3.5-1.5 6-1.5s3.5 1.5 6 1.5 3.5-1.5 6-1.5"]]},
+  "🍀":{t:"🍀", m:"M8.5 3.5a3.5 3.5 0 1 0 0 7h3V7a3.5 3.5 0 0 0-3-3.5zM15.5 3.5A3.5 3.5 0 0 0 12.5 7v3.5h3a3.5 3.5 0 1 0 0-7zM8.5 18.5a3.5 3.5 0 1 1 0-7h3V15a3.5 3.5 0 0 1-3 3.5zM15.5 18.5a3.5 3.5 0 0 1-3-3.5v-3.5h3a3.5 3.5 0 1 1 0 7z", d:[["L","M12 18.6c.3 1.4 1 2.6 2.2 3.4"]]},
+  "🏆":{t:"🏆", m:"M7 3h10v5.5a5 5 0 0 1-10 0zM10.5 13.3h3V17h-3zM7.5 17h9l1 4h-11z", d:[["L","M7 5H4.6a2.4 2.4 0 0 0 2.6 4.4M17 5h2.4a2.4 2.4 0 0 1-2.6 4.4"]]},
+  "🎯":{t:"🎯", m:"M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 1 0 0-19z", d:[["L","M12 6.2a5.8 5.8 0 1 0 0 11.6 5.8 5.8 0 1 0 0-11.6z"],["l","M12 9.8a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 1 0 0-4.4z"]]},
+  "🧸":{t:"🧸", m:"M6.5 3.5a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM17.5 3.5a3 3 0 1 0 0 6 3 3 0 1 0 0-6zM12 5.5a8 7.5 0 1 0 0 15 8 7.5 0 1 0 0-15z", d:[["l","M12 12.6a3.5 2.8 0 1 0 0 5.6 3.5 2.8 0 1 0 0-5.6z"],["k","M8.4 10.3a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM13.4 10.3a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM10.9 14h2.2L12 15.3z"]]},
+  binder:{t:"📒", m:"M6 2.5h12a1.5 1.5 0 0 1 1.5 1.5v16a1.5 1.5 0 0 1-1.5 1.5H6z", d:[["l","M10 6h6.5v8.5H10z"],["L","M3.5 6.5H8M3.5 12H8M3.5 17.5H8"]]},
+  slab:{t:"🃏", m:"M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z", d:[["l","M6.5 4h11v3.5h-11z"],["k","M7 9.5h10V20H7z"],["l","M12 11.8l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z"]]},
+  pack:{t:"🎴", m:"M6 3h12l-.9 2 .9 2v10l-.9 2 .9 2H6l.9-2-.9-2V7l.9-2z", d:[["L","M6.5 5h11M6.5 19h11"],["l","M12 8.5l1.1 2.5 2.7.3-2 1.9.6 2.7-2.4-1.4-2.4 1.4.6-2.7-2-1.9 2.7-.3z"]]},
+  crown:{t:"👑", m:"M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z", d:[["L","M5.5 16.5h13"],["l","M12 12.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 1 0 0-2.8z"]]},
+  coins:{t:"🪙", m:"M4 16.5c0-1.4 3.6-2.5 8-2.5s8 1.1 8 2.5V19c0 1.4-3.6 2.5-8 2.5S4 20.4 4 19zM4 11c0-1.4 3.6-2.5 8-2.5s8 1.1 8 2.5v2.5c0 1.4-3.6 2.5-8 2.5s-8-1.1-8-2.5zM4 5.5C4 4.1 7.6 3 12 3s8 1.1 8 2.5V8c0 1.4-3.6 2.5-8 2.5S4 9.4 4 8z", d:[["K","M4 8c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5M4 13.5c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5M4 19c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"],["L","M4 5.5C4 6.9 7.6 8 12 8s8-1.1 8-2.5"]]},
+  search:{t:"🔎", m:"M10 2.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15zM15.2 16.6l1.4-1.4 5.2 5.2a1 1 0 0 1 0 1.4 1 1 0 0 1-1.4 0z", d:[["l","M10 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 1 0 0-9z"],["L","M7.6 8.2a3 3 0 0 1 1.6-1.6"]]},
+  vault:{t:"🔒", m:"M4 3h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1h-1v1.5h-3V20H8v1.5H5V20H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z", d:[["k","M11 7.5a4 4 0 1 0 0 8 4 4 0 1 0 0-8z"],["L","M11 9v1.5M11 13v1.5M8.5 11.5H10M12 11.5h1.5M17.5 9v5"]]},
+  sparkles:{t:"✨", m:"M10 3l1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 13l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM18 2.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"},
+  leaf:{t:"🌿", m:"M20.5 3.5C11 3 4 7.5 4 15c0 2 .6 3.6 1.5 5 1.4-4.5 4.6-8 9-10-3.8 2.6-6.3 6-7.4 10.4 1.2.6 2.6.9 4 .9 7 0 10.5-7.5 9.4-17.8z"},
+  drop:{t:"💧", m:"M12 2.5S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.5 12 2.5z", d:[["L","M8.6 14.8a3.5 3.5 0 0 0 3 3.3"]]},
+  rocket:{t:"🚀", m:"M12 2c3.5 2.5 5 6.5 5 10.5V16H7v-3.5C7 8.5 8.5 4.5 12 2zM7 11.5l-3 3.5V19l3-1.5zM17 11.5l3 3.5V19l-3-1.5z", d:[["k","M12 7.3a2 2 0 1 0 0 4 2 2 0 1 0 0-4z"],["l","M9.5 17h5l-1 3.3L12 22l-1.5-1.7z"]]},
+  tag:{t:"🏷️", m:"M3 4.5A1.5 1.5 0 0 1 4.5 3h7.4a1.5 1.5 0 0 1 1 .4l8.2 8.2a1.5 1.5 0 0 1 0 2.1l-7.4 7.4a1.5 1.5 0 0 1-2.1 0L3.4 13a1.5 1.5 0 0 1-.4-1z", d:[["k","M7.5 6a1.5 1.5 0 1 0 0 3 1.5 1.5 0 1 0 0-3z"],["L","M11 14.5l3.5-3.5M12.6 16.3l3.6-3.6"]]}
+};
+const FOLDER_EMOJI = Object.keys(FICONS);
+const iconText = k => FICONS[k]?.t || "📁";
+const hexMix = (a, b, t) => { const p = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16)); const x = p(a), y = p(b); return "#" + x.map((v,i) => Math.round(v + (y[i]-v)*t).toString(16).padStart(2,"0")).join(""); };
+let ficN = 0;
+function ficon(k, color, cls){
+  const ic = FICONS[k] || FICONS["📦"], c = /^#[0-9a-f]{6}$/i.test(color||"") ? color : "#c4b2ff", n = ++ficN;
+  const st = {l:'fill="rgba(255,255,255,.88)"', k:'fill="rgba(18,10,40,.72)"', L:'fill="none" stroke="rgba(255,255,255,.88)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"', K:'fill="none" stroke="rgba(18,10,40,.45)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"'};
+  return `<svg class="ficon ${cls||""}" style="--fc:${c}" viewBox="0 0 24 24" aria-hidden="true"><defs>`
+    + `<linearGradient id="fg${n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hexMix(c,"#ffffff",.55)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${hexMix(c,"#000000",.38)}"/></linearGradient>`
+    + `<linearGradient id="fh${n}" x1="0" y1="0" x2="1" y2="1"><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#bff3ff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/>${cls==="big" ? `<animateTransform attributeName="gradientTransform" type="translate" values="-.3 -.3;.3 .3;-.3 -.3" dur="4s" repeatCount="indefinite"/>` : ""}</linearGradient>`
+    + `<clipPath id="fc${n}"><path d="${ic.m}"/></clipPath></defs>`
+    + `<path d="${ic.m}" fill="url(#fg${n})"/><rect x="-24" y="-24" width="72" height="72" fill="url(#fh${n})" clip-path="url(#fc${n})"/>`
+    + (ic.d||[]).map(([t,d]) => `<path d="${d}" ${st[t]}/>`).join("") + `</svg>`;
+}
 const STARTER_FOLDERS = [
   {id:"pc", name:"PC", emoji:"💎", color:"#8b6cff", type:"manual"},
   {id:"flip", name:"To flip", emoji:"💸", color:"#3ef2b0", type:"manual"},
@@ -701,7 +758,7 @@ function cleanFolders(arr){
     if(type==="smart" && !rule) continue;
     ids.add(f.id);
     const parent = type==="manual" && ROOTS.includes(f.parent) && f.id!==f.parent && !ROOTS.includes(f.id) ? f.parent : null;
-    out.push({ id:f.id, name:str(f.name,30) || "Folder", emoji:FOLDER_EMOJI.includes(f.emoji) ? f.emoji : "📁", color:FOLDER_COLORS.includes(f.color) ? f.color : FOLDER_COLORS[0], type, ...(rule ? {rule} : {}), ...(parent ? {parent} : {}) });
+    out.push({ id:f.id, name:str(f.name,30) || "Folder", emoji:FICONS[f.emoji] ? f.emoji : "📦", color:FOLDER_COLORS.includes(f.color) ? f.color : FOLDER_COLORS[0], type, ...(rule ? {rule} : {}), ...(parent ? {parent} : {}) });
   }
   return out;
 }
@@ -1577,11 +1634,11 @@ function showFolderBar(id){
   const manual = orderedManual(); if(!manual.length) return;
   fbarCard = id; const bar = $("#fbar");
   const draw = () => { const e = S.chase[fbarCard]; if(!e) return hideFolderBar();
-    bar.innerHTML = `<span class="fb-t">Add to folder?</span><div class="fb-chips">${manual.map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-fb="${f.id}">${f.emoji} ${esc(folderLabel(f))}</button>`).join("")}</div>`; };
+    bar.innerHTML = `<span class="fb-t">Add to folder?</span><div class="fb-chips">${manual.map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-fb="${f.id}">${ficon(f.emoji, f.color)} ${esc(folderLabel(f))}</button>`).join("")}</div>`; };
   draw(); bar.classList.add("on");
   bar.onclick = ev => { const b = ev.target.closest("[data-fb]"); if(!b) return; const e = S.chase[fbarCard]; if(!e) return;
     const i = e.folders.indexOf(b.dataset.fb); i>=0 ? e.folders.splice(i,1) : e.folders.push(b.dataset.fb); saveChase(); draw();
-    const f = folderById(b.dataset.fb); if(i < 0 && f) toast(ICON.check, `Saved to ${f.emoji} ${f.name}`);
+    const f = folderById(b.dataset.fb); if(i < 0 && f) toast(ficon(f.emoji, f.color), `Saved to ${f.name}`);
     clearTimeout(fbarTimer); fbarTimer = setTimeout(hideFolderBar, 500); };
   const arm = () => { clearTimeout(fbarTimer); fbarTimer = setTimeout(hideFolderBar, 4500); }; arm();
 }
@@ -1610,12 +1667,12 @@ function renderFolderEditor(){
     else if(r.kind==="status") ruleUI = `<div class="wrapchips">${[["grail","🔥 Grails"],["graded","Want graded"],["got","Got it"],["hunting","Still hunting"]].map(([k,l]) => `<button class="chip ${r.value===k?"on":""}" data-rv="${k}">${l}</button>`).join("")}</div>`;
   }
   b.innerHTML = `
-    <div class="sec"><div class="fd-preview" style="--fc:${d.color}"><span class="fd-emoji">${d.emoji}</span><span>${esc(d.name || "Folder name")}</span></div></div>
+    <div class="sec"><div class="fd-preview" style="--fc:${d.color}"><span class="fd-emoji">${ficon(d.emoji, d.color, "big")}</span><span>${esc(d.name || "Folder name")}</span></div></div>
     <div class="sec"><div class="field"><input id="fdName" maxlength="30" placeholder="Folder name, e.g. PC or To flip" value="${esc(d.name)}" autocomplete="off"></div></div>
-    <div class="sec"><div class="sec-t"><h3>Icon</h3></div><div class="emoji-grid">${FOLDER_EMOJI.map(x => `<button class="emo ${d.emoji===x?"on":""}" data-emo="${x}">${x}</button>`).join("")}</div></div>
+    <div class="sec"><div class="sec-t"><h3>Icon</h3></div><div class="emoji-grid">${FOLDER_EMOJI.map(x => `<button class="emo ${d.emoji===x?"on":""}" data-emo="${esc(x)}" aria-label="${esc(iconText(x))}">${ficon(x, d.color)}</button>`).join("")}</div></div>
     <div class="sec"><div class="sec-t"><h3>Color</h3></div><div class="colors">${FOLDER_COLORS.map(c => `<button class="dotc ${d.color===c?"on":""}" style="--c:${c}" data-col="${c}" aria-label="Color"></button>`).join("")}</div></div>
     ${ROOTS.includes(d.id) ? `<div class="sec"><div class="help">${d.id==="pc" ? "Cards you want to keep." : "Cards you plan to buy and sell later for a profit."} This folder gets monthly buy picks${d.id==="flip" ? " and sell signals" : ""}. Add subfolders to organize it.</div></div>` : `
-    ${d.type==="manual" ? `<div class="sec"><div class="sec-t"><h3>Put inside</h3></div><div class="seg">${[["","Nothing"],...ROOTS.map(r => [r, (folderById(r)?.emoji||"")+" "+(folderById(r)?.name||r)])].map(([k,l]) => `<button data-fpar="${k}" class="${(d.parent||"")===k?"on":""}">${esc(l)}</button>`).join("")}</div><div class="help">Cards in a subfolder also count toward ${esc(folderById("pc")?.name||"PC")} or ${esc(folderById("flip")?.name||"To flip")} and their monthly picks.</div></div>` : ""}
+    ${d.type==="manual" ? `<div class="sec"><div class="sec-t"><h3>Put inside</h3></div><div class="seg">${[["","Nothing"],...ROOTS.map(r => [r, folderById(r)?.name||r])].map(([k,l]) => `<button data-fpar="${k}" class="${(d.parent||"")===k?"on":""}">${k ? ficon(folderById(k)?.emoji, folderById(k)?.color) + " " : ""}${esc(l)}</button>`).join("")}</div><div class="help">Cards in a subfolder also count toward ${esc(folderById("pc")?.name||"PC")} or ${esc(folderById("flip")?.name||"To flip")} and their monthly picks.</div></div>` : ""}
     <div class="sec"><div class="sec-t"><h3>Type</h3></div>
       <div class="seg">${[["manual","I pick the cards"],["smart","Fill automatically"]].map(([k,l]) => `<button data-ftype="${k}" class="${d.type===k?"on":""}">${l}</button>`).join("")}</div>
       <div class="help">${d.type==="manual" ? "Add cards from a card's details, after a right swipe, or by selecting several in your list." : "Pick a rule. Matching cards from your list show up here on their own."}</div></div>
@@ -1635,7 +1692,7 @@ function fdMonSug(){
 function folderEditorClick(t){
   const d = fdraft; const a = t.dataset.act;
   if(a==="close") return closeSheet();
-  if(t.dataset.emo){ d.emoji = t.dataset.emo; }
+  if(t.dataset.emo){ if(FICONS[t.dataset.emo]) d.emoji = t.dataset.emo; }
   else if(t.dataset.col){ d.color = t.dataset.col; }
   else if(t.dataset.fpar!==undefined){ if(t.dataset.fpar) d.parent = t.dataset.fpar; else delete d.parent; }
   else if(t.dataset.ftype){ d.type = t.dataset.ftype; if(d.type==="smart"){ delete d.parent; if(!d.rule) d.rule = {kind:"signal", value:"buy"}; } }
@@ -1661,7 +1718,7 @@ function folderEditorClick(t){
     const back = folderReturn; folderReturn = null; closeSheet();
     if(back){ const e = S.chase[back]; if(e && clean.type==="manual" && !e.folders.includes(clean.id)){ e.folders.push(clean.id); saveChase(); } openDetail(back); }
     else { S.listFilter = "all"; renderList(); }
-    toast(ICON.check, `${clean.emoji} ${clean.name} ${i>=0?"saved":"created"}`); return;
+    toast(ficon(clean.emoji, clean.color), `${clean.name} ${i>=0?"saved":"created"}`); return;
   }
   renderFolderEditor();
 }
@@ -1683,7 +1740,7 @@ function renderSelBar(){
 function openFolderPicker(){
   const manual = orderedManual();
   openSheet("picker", `<div class="sheet-head"><h2>Add ${sel.ids.size} card${sel.ids.size===1?"":"s"} to…</h2><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
-    <div class="sheet-body"><div class="flist">${manual.map(f => `<button class="frow" data-pick="${f.id}" style="--fc:${f.color}"><span class="fd-emoji">${f.emoji}</span><span class="fr-n">${esc(folderLabel(f))}</span><span class="fr-c">${folderEntries(f.id).length}</span></button>`).join("") || `<div class="help">You don't have any pick-your-own folders yet.</div>`}
+    <div class="sheet-body"><div class="flist">${manual.map(f => `<button class="frow" data-pick="${f.id}" style="--fc:${f.color}"><span class="fd-emoji">${ficon(f.emoji, f.color)}</span><span class="fr-n">${esc(folderLabel(f))}</span><span class="fr-c">${folderEntries(f.id).length}</span></button>`).join("") || `<div class="help">You don't have any pick-your-own folders yet.</div>`}
     <button class="frow new" data-act="newFolder"><span class="fd-emoji">＋</span><span class="fr-n">New folder</span></button></div></div>`);
 }
 
@@ -1720,13 +1777,13 @@ function renderList(soft){
   const items = chaseEntries();
   const sc = $("#listScroll"); const keep = sc.scrollTop;
   const sorts = [["priority","Priority"],["priceDesc","Price ↓"],["priceAsc","Price ↑"],["newest","Newest"],["set","Set"],["name","A–Z"]];
-  const chip = (id, emoji, name, color, n) => `<button class="fchip ${fid===id?"on":""}" style="--fc:${color}" data-folder="${id}"><span>${emoji}</span>${esc(name)}<b>${n}</b></button>`;
+  const chip = (id, icon, name, color, n) => `<button class="fchip ${fid===id?"on":""}" style="--fc:${color}" data-folder="${id}">${icon ? `<span>${icon}</span>` : ""}${esc(name)}<b>${n}</b></button>`;
   const root = rootOf(F), R = root ? folderById(root) : null;
-  const folderRow = `<div class="chips frow-chips">${chip("all","🗂️","All","#c4b2ff",Object.keys(S.chase).length)}${S.folders.filter(f => !f.parent).map(f => chip(f.id, f.emoji, f.name, f.color, folderEntries(f.id).length).replace('class="fchip ', `class="fchip ${root===f.id && fid!==f.id ? "on " : ""}`)).join("")}<button class="fchip add" data-act="newFolder">＋ New</button></div>`
-    + (R ? `<div class="chips subrow">${chip(R.id, "", "All " + R.name, R.color, folderEntries(R.id).length).replace("<span></span>","")}${subfoldersOf(R.id).map(f => chip(f.id, f.emoji, f.name, f.color, folderEntries(f.id).length)).join("")}<button class="fchip add sm" data-act="newSub" data-root="${R.id}">＋ Subfolder</button></div>` : "");
+  const folderRow = `<div class="chips frow-chips">${chip("all",ficon("binder","#c4b2ff"),"All","#c4b2ff",Object.keys(S.chase).length)}${S.folders.filter(f => !f.parent).map(f => chip(f.id, ficon(f.emoji, f.color), f.name, f.color, folderEntries(f.id).length).replace('class="fchip ', `class="fchip ${root===f.id && fid!==f.id ? "on " : ""}`)).join("")}<button class="fchip add" data-act="newFolder">＋ New</button></div>`
+    + (R ? `<div class="chips subrow">${chip(R.id, "", "All " + R.name, R.color, folderEntries(R.id).length)}${subfoldersOf(R.id).map(f => chip(f.id, ficon(f.emoji, f.color), f.name, f.color, folderEntries(f.id).length)).join("")}<button class="fchip add sm" data-act="newSub" data-root="${R.id}">＋ Subfolder</button></div>` : "");
   const hero = F ? `
     <div class="hero fhero" style="--fc:${F.color}">
-      <div class="eyebrow">${F.emoji} ${esc(F.name)} ${F.type==="smart" ? `<span class="smart">AUTO</span>` : ""}</div>
+      <div class="eyebrow"><span class="hero-ficon">${ficon(F.emoji, F.color, "big")}</span> ${esc(F.name)} ${F.type==="smart" ? `<span class="smart">AUTO</span>` : ""}</div>
       <div class="total">${moneyBig(sum(all))}</div>
       <div class="note">${esc(ruleText(F))} · ${all.length} card${all.length===1?"":"s"}</div>
       <div class="hero-stats">
@@ -1903,7 +1960,7 @@ function renderFilterBody(){
       <div class="help" style="margin:0 0 8px">A right swipe adds a card as</div>
       <div class="seg">${[3,2,1].map(n => `<button data-defp="${n}" class="${S.defPrio===n?"on":""}">${PRIO[n].label}</button>`).join("")}</div>
       <div class="help" style="margin:14px 0 8px">and puts it in</div>
-      <div class="wrapchips"><button class="chip ${defFolderObj()?"":"on"}" data-deff="">No folder</button>${orderedManual().map(f => `<button class="chip ${defFolderObj()?.id===f.id?"on":""}" data-deff="${esc(f.id)}">${f.emoji} ${esc(folderLabel(f))}</button>`).join("")}</div>
+      <div class="wrapchips"><button class="chip ${defFolderObj()?"":"on"}" data-deff="">No folder</button>${orderedManual().map(f => `<button class="chip ${defFolderObj()?.id===f.id?"on":""}" data-deff="${esc(f.id)}">${ficon(f.emoji, f.color)} ${esc(folderLabel(f))}</button>`).join("")}</div>
       <div class="help">An up swipe always adds a Grail. You can change any card's priority and folders from its details.</div>
     </div>
     <div class="sec">
@@ -2429,8 +2486,8 @@ function detailHTML(c){
       <div class="sec"><div class="sec-t"><h3>I want it</h3></div>
         <div class="chips" style="flex-wrap:wrap">${GRADES.map(g => `<button class="chip ${want===g?"on":""}" data-want="${g}">${g==="Raw"?"Raw / ungraded":g}</button>`).join("")}</div></div>
       <div class="sec"><div class="sec-t"><h3>Folders</h3></div>
-        <div class="wrapchips">${orderedManual().map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-dfold="${f.id}">${f.emoji} ${esc(folderLabel(f))}</button>`).join("")}<button class="fchip sm add" data-act="newFolderFromCard">＋ New folder</button></div>
-        ${S.folders.some(f => f.type==="smart" && inFolder(e,f)) ? `<div class="help">Also shows in: ${S.folders.filter(f => f.type==="smart" && inFolder(e,f)).map(f => f.emoji+" "+esc(f.name)).join(", ")} (automatic)</div>` : ""}</div>
+        <div class="wrapchips">${orderedManual().map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-dfold="${f.id}">${ficon(f.emoji, f.color)} ${esc(folderLabel(f))}</button>`).join("")}<button class="fchip sm add" data-act="newFolderFromCard">＋ New folder</button></div>
+        ${S.folders.some(f => f.type==="smart" && inFolder(e,f)) ? `<div class="help">Also shows in: ${S.folders.filter(f => f.type==="smart" && inFolder(e,f)).map(f => ficon(f.emoji, f.color)+" "+esc(f.name)).join(", ")} (automatic)</div>` : ""}</div>
       <div class="sec"><div class="toggle-row" data-act="got"><div><div class="t">Got it!</div><div class="d">Mark as owned. Owned cards can go in folders like PC or To flip.</div></div><div class="switch ${e.got?"on":""}"></div></div>
         ${e.got ? `<div class="paidrow"><div class="field mini"><span class="lbl">I paid $</span><input id="paidIn" inputmode="decimal" maxlength="8" value="${e.paid!=null?e.paid:""}" placeholder="optional"></div>${e.paid!=null && priceOf(c.id)!=null ? `<span class="gainpill ${priceOf(c.id)>=e.paid?"pos":"neg"}">${priceOf(c.id)>=e.paid?"+":"−"}${money(Math.abs(priceOf(c.id)-e.paid))} (${changeTxt(e.paid, priceOf(c.id))})</span>` : ""}</div>` : ""}</div>
       <div class="sec"><div class="sec-t"><h3>Notes</h3></div><textarea class="note-in" id="noteIn" maxlength="500" placeholder="Max budget, condition, seller to watch…">${esc(e.note)}</textarea></div>
@@ -2541,7 +2598,7 @@ function exportText(){
   const hunting = items.filter(e=>!e.got), got = items.filter(e=>e.got);
   const line = e => `${e.prio===P_GRAIL?"🔥 ":e.prio>=2?"• ":"◦ "}${e.card.name} — ${e.card.setName} #${e.card.number} (${e.card.rarity})${e.want!=="Raw"?" · want "+e.want:""} · ${money(priceOf(e.card.id))}${e.note?` · ${e.note}`:""}`;
   const total = hunting.reduce((t,e)=>t+(priceOf(e.card.id)||0),0);
-  return `${F ? (F.emoji+" "+F.name).toUpperCase() : "MY POKÉMON CHASE LIST"}\n${hunting.length} cards · ${money(total)} raw market\n\n` + hunting.map(line).join("\n") + (got.length?`\n\n✓ GOT IT (${got.length})\n`+got.map(e=>"✓ "+e.card.name+" — "+e.card.setName+" #"+e.card.number).join("\n"):"");
+  return `${F ? (iconText(F.emoji)+" "+F.name).toUpperCase() : "MY POKÉMON CHASE LIST"}\n${hunting.length} cards · ${money(total)} raw market\n\n` + hunting.map(line).join("\n") + (got.length?`\n\n✓ GOT IT (${got.length})\n`+got.map(e=>"✓ "+e.card.name+" — "+e.card.setName+" #"+e.card.number).join("\n"):"");
 }
 function exportCSV(){
   const q = v => { let t = String(v??""); if(/^[=+\-@\t\r]/.test(t)) t = "'" + t; return `"${t.replace(/"/g,'""')}"`; };
