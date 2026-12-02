@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kUX/pD/xXFCG/bJIauYRLnIAcA8YaSQ+mvptEuDXKbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qk7ZpbflqdahGKKhvYegXD+KK6qK0sDyj13tWA7Wcek='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -1034,9 +1034,20 @@ function pickDexPrice(pr){
 }
 async function pool(items, n, fn){ const q = items.slice(); await Promise.all(Array.from({length:Math.min(n,q.length)}, async () => { while(q.length) await fn(q.shift()); })); }
 async function fetchPrices(ids){
-  if(Date.now() < priceBackoff) return;
-  const need = ids.filter(id => !S.pricingIds.has(id) && (!S.prices[id] || Date.now()-S.prices[id].t > PRICE_TTL));
-  if(!need.length) return;
+  /* 1) ChaseDeck's own daily TCGplayer prices (recorded into prices/ from tcgcsv.com) cover ~3,800 chase and
+     vintage cards and come from this site, so they keep working when the live price services are flaky */
+  await Promise.race([Promise.all([...new Set(ids.map(id => id.slice(0, id.lastIndexOf("-"))))].map(loadShared)), sleep(4000)]);
+  const daily = new Set();
+  for(const id of ids){
+    const last = shared[id.slice(0, id.lastIndexOf("-"))]?.[id]?.at(-1); if(!last || today() - last[0] > 3) continue;
+    const cur = S.prices[id]; daily.add(id);
+    S.prices[id] = {p:last[1], v:cur?.v ?? null, all:cur?.all ?? {}, url:cur?.url ?? null, upd:new Date(last[0]*864e5).toISOString().slice(0,10).replace(/-/g,"/"), t:Date.now(), src:"daily", ...(cur?.cm ? {cm:cur.cm} : {})};
+  }
+  if(daily.size) refreshPrices();
+  /* 2) live services only for cards without a daily price. For one card's details they're also asked, but only for the
+     per-version breakdown: the price shown stays the daily one so every tracked card uses one source */
+  const need = ids.filter(id => (!daily.has(id) || (ids.length===1 && S.prices[id]?.src==="daily")) && !S.pricingIds.has(id) && (!S.prices[id] || S.prices[id].src==="daily" || Date.now()-S.prices[id].t > PRICE_TTL));
+  if(Date.now() < priceBackoff || !need.length){ if(daily.size && S.apiState!=="ok" && ids.every(id => S.prices[id]?.p!=null || !daily.has(id))) setApi("ok"); if(daily.size) savePrices(); return; }
   need.forEach(id => S.pricingIds.add(id));
   const backup = []; let ok = 0, failed = 0;
   await pool(need, 6, async id => {
@@ -1047,7 +1058,7 @@ async function fetchPrices(ids){
       if(!dexId){ backup.push(id); return; }
       const d = await fetchJSON(TCGDEX+"cards/"+encodeURIComponent(dexId)); ok++;
       const p = pickDexPrice(d && d.pricing);
-      if(p){ S.prices[id] = p; recordPrice(id, p.p); refreshPrices(); } else backup.push(id);
+      if(p){ if(daily.has(id)){ const dp = S.prices[id]; S.prices[id] = {...p, p:dp.p, upd:dp.upd, src:"daily"}; } else { S.prices[id] = p; recordPrice(id, p.p); } refreshPrices(); } else backup.push(id);
     }catch(e){ failed++; backup.push(id); }
   });
   let backupOk = false;
@@ -1057,14 +1068,15 @@ async function fetchPrices(ids){
     try{
       const j = await fetchJSON(API + "?" + new URLSearchParams({q, select:"id,tcgplayer", pageSize:"250"}), {headers: S.apiKey ? {"X-Api-Key":S.apiKey} : {}});
       backupOk = true;
-      for(const c of (Array.isArray(j.data)?j.data:[])){ if(!c || !chunk.includes(c.id)) continue; const p = pickPrice(c.tcgplayer); if(p && p.p!=null){ S.prices[c.id] = p; recordPrice(c.id, p.p); } }
+      for(const c of (Array.isArray(j.data)?j.data:[])){ if(!c || !chunk.includes(c.id)) continue; const p = pickPrice(c.tcgplayer); if(p && p.p!=null){ if(daily.has(c.id)){ const dp = S.prices[c.id]; S.prices[c.id] = {...p, p:dp.p, upd:dp.upd, src:"daily"}; } else { S.prices[c.id] = p; recordPrice(c.id, p.p); } } }
     }catch(e){ break; }
   }
   // cards both sources answered for but have no price: remember that so we don't keep asking
   if(ok || backupOk) backup.forEach(id => { if(!S.prices[id]) S.prices[id] = {p:null, all:{}, t:Date.now()}; });
   need.forEach(id => S.pricingIds.delete(id));
-  if(ok || backupOk) setApi("ok");
-  else if(failed){ setApi("down"); priceBackoff = Date.now() + 60000; }
+  if(ok || backupOk || daily.size) setApi("ok");
+  else if(failed){ setApi("down"); }
+  if(failed && !ok && !backupOk) priceBackoff = Date.now() + 60000;
   savePrices(); refreshPrices();
   if(sheetKind==="detail" && need.includes(detailId)) rerenderDetail();
 }
@@ -2404,7 +2416,7 @@ function detailHTML(c){
 
       <div class="sec" style="margin-top:20px"><div class="sec-t"><h3>Market price</h3>${p?.upd?`<span style="font-size:11.5px;color:var(--ink-3);font-weight:700">TCGplayer · ${esc(p.upd)}</span>`:""}</div>
         <div class="prices">${variants.length ? variants.map(([v,m],i) => `<div class="pbox ${i===0?"main":""}"><span>${esc(vName(v))}</span><b>${money(m)}</b></div>`).join("") :
-          `<div class="pbox main"><span>Raw market</span><b data-price-for="${esc(c.id)}">${money(priceOf(c.id))}</b><em>${S.apiState==="down"?"price service offline":S.prices[c.id]?"no TCGplayer listing":"loading…"}</em></div>`}</div>
+          `<div class="pbox main"><span>Raw market</span><b data-price-for="${esc(c.id)}">${money(priceOf(c.id))}</b><em>${S.prices[c.id]?.src==="daily" ? "TCGplayer market, updated daily" : S.apiState==="down"?"price service offline":S.prices[c.id]?"no TCGplayer listing":"loading…"}</em></div>`}</div>
       </div>
       ${timingHTML(c)}
       ${chartHTML(c)}
