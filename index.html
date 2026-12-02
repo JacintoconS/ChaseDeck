@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E/JEXd7Uof7mqT4rQHzoi61b4loXtpgHAMr2eqAoGW0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kUX/pD/xXFCG/bJIauYRLnIAcA8YaSQ+mvptEuDXKbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -228,8 +228,9 @@ img{user-select:none;-webkit-user-drag:none}
 .got-badge span{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--mint),#1fb98a);display:grid;place-items:center;color:#032318;box-shadow:0 8px 24px -6px rgba(62,242,176,.8)}
 .got-badge svg{width:24px;height:24px}
 .prio{position:absolute;top:7px;left:7px;height:22px;padding:0 8px;border-radius:99px;font-size:10.5px;font-weight:800;display:flex;align-items:center;gap:4px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.prio.p3{background:var(--chase-grad);color:#2e1400;box-shadow:0 4px 14px -4px rgba(255,150,90,.8)}
-.prio.p2{background:rgba(139,108,255,.85);color:#fff}
+.prio.p4{background:var(--chase-grad);color:#2e1400;box-shadow:0 4px 14px -4px rgba(255,150,90,.8)}
+.prio.p3{background:rgba(139,108,255,.85);color:#fff}
+.prio.p2{background:rgba(79,216,255,.28);color:#d6f5ff;border:1px solid rgba(79,216,255,.45)}
 .prio.p1{background:rgba(20,17,36,.75);color:var(--ink-2);border:1px solid var(--line)}
 .grade{position:absolute;top:7px;right:7px;height:22px;padding:0 7px;border-radius:7px;font-size:10px;font-weight:800;background:rgba(240,240,255,.94);color:#14102a;display:flex;align-items:center;letter-spacing:.02em}
 .grade.raw{background:rgba(20,17,36,.75);color:var(--ink-2);border:1px solid var(--line)}
@@ -319,8 +320,9 @@ img{user-select:none;-webkit-user-drag:none}
 .buy a .go{margin-left:auto;width:16px;height:16px;color:var(--ink-3)}
 .note-in{width:100%;min-height:74px;resize:vertical;border-radius:15px;padding:12px 14px;background:var(--glass);border:1px solid var(--line);outline:0;font-size:14px;font-weight:500;line-height:1.45}
 .note-in:focus{border-color:rgba(185,147,255,.6)}
-.prio-seg button.on.p3{background:var(--chase-grad);color:#2e1400}
-.prio-seg button.on.p2{background:rgba(139,108,255,.85);color:#fff}
+.prio-seg button.on.p4{background:var(--chase-grad);color:#2e1400}
+.prio-seg button.on.p3{background:rgba(139,108,255,.85);color:#fff}
+.prio-seg button.on.p2{background:rgba(79,216,255,.3);color:#fff}
 
 .export-box{width:100%;height:160px;border-radius:15px;padding:12px;background:rgba(0,0,0,.3);border:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.5;color:var(--ink-2);resize:vertical;outline:0}
 .ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -643,7 +645,9 @@ const PRESETS = {
   hits:{label:"Hits & holos", test:c => tier(c.rarity)!=="base" },
   all:{label:"Everything", test:() => true}
 };
-const PRIO = {3:{label:"Grail",short:"🔥 Grail"},2:{label:"High",short:"High"},1:{label:"Someday",short:"Someday"}};
+const PRIO = {4:{label:"Grail",short:"🔥 Grail"},3:{label:"High",short:"High"},2:{label:"Medium",short:"Medium"},1:{label:"Someday",short:"Someday"}};
+/* priority scale: 4 Grail, 3 High, 2 Medium, 1 Someday. Saved as "pr"; older saves and backup codes only have "prio" on the old 3-level scale */
+const P_GRAIL = 4, OLD_PRIO = {3:4, 2:3, 1:1};
 const GRADES = ["Raw","PSA 10","PSA 9","BGS 9.5","CGC 10"];
 
 /* --- security helpers --- */
@@ -662,7 +666,7 @@ function cleanCard(c){
 }
 function cleanEntry(e){
   const card = cleanCard(e && e.card); if(!card) return null;
-  const prio = [1,2,3].includes(e.prio) ? e.prio : 2;
+  const prio = [1,2,3,4].includes(e.pr) ? e.pr : OLD_PRIO[e.prio] ?? 3;
   return { card, prio, want: GRADES.includes(e.want) ? e.want : "Raw", got: e.got===true, note: str(e.note,500), added: num(e.added) ?? Date.now(),
     folders: Array.isArray(e.folders) ? [...new Set(e.folders.filter(f => typeof f==="string" && /^[a-z0-9]{1,12}$/.test(f)))].slice(0,30) : [], paid: num(e.paid), target: num(e.target), sellAt: num(e.sellAt), goal: (g => g!=null && g>=0 && g<=500 ? g : null)(num(e.goal)) };
 }
@@ -757,6 +761,9 @@ S.chase = cleanChase(LS.get("chase", {}));
 S.decisions = cleanDecisions(LS.get("decisions", {}));
 S.folders = ensureRoots(cleanFolders(LS.get("folders", null)) || STARTER_FOLDERS.map(f => ({...f})));
 if(!LS.get("hasTargetFolder", false)){ if(!S.folders.some(f => f.rule?.kind==="target") && S.folders.length < 30) S.folders.push({...STARTER_FOLDERS.at(-1), rule:{kind:"target"}}); LS.set("folders", S.folders); LS.set("hasTargetFolder", true); }
+S.defPrio = [1,2,3].includes(LS.get("defPrio", 2)) ? LS.get("defPrio", 2) : 2;
+S.defFolder = typeof LS.get("defFolder", null)==="string" ? LS.get("defFolder", null) : null;
+const defFolderObj = () => { const f = S.defFolder && folderById(S.defFolder); return f && f.type==="manual" ? f : null; };
 S.fee = (() => { const f = num(LS.get("fee", 0)); return f!=null && f>=0 && f<=50 ? f : 0; })();
 S.chartRange = ["1m","3m","1y","all"].includes(LS.get("chartRange","3m")) ? LS.get("chartRange","3m") : "3m";
 S.listFolder = LS.get("listFolder", "all"); if(S.listFolder!=="all" && !S.folders.some(f => f.id===S.listFolder)) S.listFolder = "all";
@@ -789,7 +796,8 @@ function saveHist(){
   for(const id of ids.slice(0,6000)){ const pts = S.hist[id]; if(S.chase[id] || (pts.at(-1)?.[0]||0) >= cut) keep[id] = pts; }
   S.hist = keep; LS.set("hist", keep);
 }
-const saveChase = () => LS.set("chase", S.chase);
+const withPr = ch => Object.fromEntries(Object.entries(ch).map(([k,e]) => [k, {...e, pr:e.prio, prio:undefined}]));
+const saveChase = () => LS.set("chase", withPr(S.chase));
 const saveDecisions = () => LS.set("decisions", S.decisions);
 /* passed cards: when you passed and at what price, so they can come back when something changes */
 S.passInfo = (() => { const raw = LS.get("passInfo", {}), out = {}; if(raw && typeof raw==="object") for(const [k,v] of Object.entries(raw).slice(0,50000)) if(/^[A-Za-z0-9._-]{1,40}$/.test(k) && Array.isArray(v) && Number.isInteger(v[0]) && v[0]>19000 && v[0]<40000) out[k] = [v[0], num(v[1])]; return out; })();
@@ -1307,11 +1315,13 @@ function decide(card, kind){
   let added = false;
   if(kind !== "pass"){
     if(!S.chase[card.id]){
-      S.chase[card.id] = { card: snapshot(card), prio: kind==="super"?3:2, want:"Raw", got:false, note:"", added:Date.now(), folders:[], paid:null };
+      const df = defFolderObj();
+      S.chase[card.id] = { card: snapshot(card), prio: kind==="super"?P_GRAIL:S.defPrio, want:"Raw", got:false, note:"", added:Date.now(), folders:df ? [df.id] : [], paid:null };
       added = true;
-    } else if(kind==="super"){ S.chase[card.id].prio = 3; }
+    } else if(kind==="super"){ S.chase[card.id].prio = P_GRAIL; }
     saveChase(); bumpCount();
-    toast(kind==="super"?ICON.star:ICON.heart, `${kind==="super"?"Grail locked":"Added"}: ${card.name}`, "Undo", undo);
+    const df = added ? defFolderObj() : null;
+    toast(kind==="super"?ICON.star:ICON.heart, `${kind==="super"?"Grail locked":"Added"}${df ? ` to ${df.name}` : ""}: ${card.name}`, "Undo", undo);
     showFolderBar(card.id);
   }
   S.history.push({id:card.id, kind, added});
@@ -1501,11 +1511,11 @@ function decideFolder(card, kind){
       if(par && !e.folders.includes(par.id)) e.folders.push(par.id);
       toast(ICON.x, par ? `Moved to ${par.name}: ${card.name}` : `Removed from ${F.name}: ${card.name}`, "Undo", undo);
     } else {
-      if(kind==="super") e.prio = 3; R.kept++;
+      if(kind==="super") e.prio = P_GRAIL; R.kept++;
       if(kind==="super") toast(ICON.star, `Kept as a Grail: ${card.name}`, "Undo", undo);
     }
     saveChase();
-  } else S.history.push({id:card.id, kind, folder:true, prevFolders:e?.folders.slice() || [], prevPrio:e?.prio || 2});
+  } else S.history.push({id:card.id, kind, folder:true, prevFolders:e?.folders.slice() || [], prevPrio:e?.prio || S.defPrio});
   S.idx++; renderDeck(); ensurePrices();
 }
 function exitFolderDeck(){ const fid = S.reswipe?.fid; S.reswipe = null; buildPool(); return fid; }
@@ -1525,7 +1535,7 @@ function inFolder(e, f){
     case "set": return c.setId === r.value;
     case "pokemon": return new RegExp("(^|[^A-Za-z])" + escRe(DEX[r.value-1]) + "($|[^A-Za-z])", "i").test(c.name);
     case "price": { const p = priceOf(c.id); return p!=null && p >= (r.min||0) && (!r.max || p <= r.max); }
-    case "status": return r.value==="grail" ? (e.prio===3 && !e.got) : r.value==="graded" ? e.want!=="Raw" : r.value==="got" ? e.got : !e.got;
+    case "status": return r.value==="grail" ? (e.prio===P_GRAIL && !e.got) : r.value==="graded" ? e.want!=="Raw" : r.value==="got" ? e.got : !e.got;
     case "target": return targetHit(e);
   }
   return false;
@@ -1692,7 +1702,7 @@ function renderList(soft){
   const sum = a => a.reduce((t,e) => t + (priceOf(e.card.id)||0), 0);
   const toGo = sum(hunting), owned = sum(got);
   const pct = all.length ? Math.round(got.length/all.length*100) : 0;
-  const grails = hunting.filter(e => e.prio===3).length;
+  const grails = hunting.filter(e => e.prio===P_GRAIL).length;
   const paidOnes = got.filter(e => e.paid!=null && priceOf(e.card.id)!=null);
   const gain = paidOnes.reduce((t,e) => t + priceOf(e.card.id) - e.paid, 0);
   const items = chaseEntries();
@@ -1762,7 +1772,7 @@ function tileHTML(e, i, soft){
   const dots = e.folders.map(id => folderById(id)).filter(Boolean).slice(0,4).map(f => `<i style="background:${f.color}" title="${esc(f.name)}"></i>`).join("");
   return `<button class="tile ${e.got?"got":""} ${sel.on?"selecting":""} ${sel.ids.has(c.id)?"picked":""}" data-open="${esc(c.id)}" style="${soft?"animation:none":`animation-delay:${Math.min(i,12)*35}ms`}">
     <div class="thumb"><img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy">
-      <span class="prio p${e.prio}">${e.prio===3?"🔥 Grail":PRIO[e.prio].label}</span>
+      <span class="prio p${e.prio}">${e.prio===P_GRAIL?"🔥 Grail":PRIO[e.prio].label}</span>
       <span class="grade ${e.want==="Raw"?"raw":""}">${esc(e.want)}</span>
       <div class="got-badge"><span>${ICON.check}</span></div>
       ${dots ? `<div class="fdots">${dots}</div>` : ""}
@@ -1877,6 +1887,14 @@ function renderFilterBody(){
       <button class="btn ghost block" style="margin-top:12px" data-act="resetPassed">Bring back all passed cards (${Object.values(S.decisions).filter(v => v==="pass").length})</button>` : ""}
     </div>
     <div class="sec">
+      <div class="sec-t"><h3>Swipe defaults</h3></div>
+      <div class="help" style="margin:0 0 8px">A right swipe adds a card as</div>
+      <div class="seg">${[3,2,1].map(n => `<button data-defp="${n}" class="${S.defPrio===n?"on":""}">${PRIO[n].label}</button>`).join("")}</div>
+      <div class="help" style="margin:14px 0 8px">and puts it in</div>
+      <div class="wrapchips"><button class="chip ${defFolderObj()?"":"on"}" data-deff="">No folder</button>${orderedManual().map(f => `<button class="chip ${defFolderObj()?.id===f.id?"on":""}" data-deff="${esc(f.id)}">${f.emoji} ${esc(folderLabel(f))}</button>`).join("")}</div>
+      <div class="help">An up swipe always adds a Grail. You can change any card's priority and folders from its details.</div>
+    </div>
+    <div class="sec">
       <div class="sec-t"><h3>Prices</h3></div>
       <div class="field" style="height:44px"><input id="fKey" maxlength="64" placeholder="pokemontcg.io API key (optional)" value="${esc(S.apiKey)}" autocomplete="off" spellcheck="false"></div>
       <div class="help">Prices are TCGplayer market prices from the pokemontcg.io API. It works without a key for casual use; add one if you hit the daily limit. Card data comes from the open Pokémon TCG dataset.</div>
@@ -1908,8 +1926,13 @@ function applyFilterDraft(){
 function applyAndClose(){ sheetDirty = false; closeSheet(); applyFilterDraft(); if(S.view!=="swipe") setView("swipe"); }
 
 sheet.addEventListener("click", e => {
-  const t = e.target.closest("[data-range],[data-emo],[data-col],[data-fpar],[data-ftype],[data-rk],[data-rv],[data-fmon],[data-pick],[data-dfold],[data-act],[data-set],[data-series],[data-toggle],[data-min],[data-mon],[data-unmon],[data-group],[data-gen],[data-kind],[data-preset],[data-order],[data-rar],[data-prio],[data-want],[data-ex]");
+  const t = e.target.closest("[data-range],[data-defp],[data-deff],[data-emo],[data-col],[data-fpar],[data-ftype],[data-rk],[data-rv],[data-fmon],[data-pick],[data-dfold],[data-act],[data-set],[data-series],[data-toggle],[data-min],[data-mon],[data-unmon],[data-group],[data-gen],[data-kind],[data-preset],[data-order],[data-rar],[data-prio],[data-want],[data-ex]");
   if(!t) return;
+  if(sheetKind==="filters" && (t.dataset.defp || t.dataset.deff!==undefined)){
+    if(t.dataset.defp){ const v = +t.dataset.defp; if([1,2,3].includes(v)){ S.defPrio = v; LS.set("defPrio", v); } }
+    else { S.defFolder = t.dataset.deff || null; LS.set("defFolder", S.defFolder); }
+    const was = sheetDirty; renderFilterBody(); sheetDirty = was; return;
+  }
   if(sheetKind==="filters"){
     sheetDirty = true;
     if(t.dataset.set){ const i = draft.sets.indexOf(t.dataset.set); i>=0 ? draft.sets.splice(i,1) : draft.sets.push(t.dataset.set); t.classList.toggle("on"); refreshSeriesLabels(); return; }
@@ -2115,7 +2138,7 @@ function folderEval(e, purpose){
     const up = upsideAt(p, hiRef);
     let x = purpose==="flip" ? clamp(Math.round(up * 40), -10, 12) : clamp(Math.round(up * 20), -5, 6);
     if(purpose==="flip") x += tm.liq==="often" ? 3 : tm.liq==="rarely" ? -4 : 0;
-    if(purpose==="pc" && e.prio===3) x += 5;
+    if(purpose==="pc" && e.prio===P_GRAIL) x += 5;
     return x;
   };
   const range = tm.hi - tm.lo;
@@ -2390,7 +2413,7 @@ function detailHTML(c){
 
       ${e ? `
       <div class="sec"><div class="sec-t"><h3>Priority</h3></div>
-        <div class="seg prio-seg">${[3,2,1].map(n => `<button data-prio="${n}" class="p${n} ${e.prio===n?"on":""}">${n===3?"🔥 Grail":PRIO[n].label}</button>`).join("")}</div></div>
+        <div class="seg prio-seg">${[4,3,2,1].map(n => `<button data-prio="${n}" class="p${n} ${e.prio===n?"on":""}">${n===P_GRAIL?"🔥 Grail":PRIO[n].label}</button>`).join("")}</div></div>
       <div class="sec"><div class="sec-t"><h3>I want it</h3></div>
         <div class="chips" style="flex-wrap:wrap">${GRADES.map(g => `<button class="chip ${want===g?"on":""}" data-want="${g}">${g==="Raw"?"Raw / ungraded":g}</button>`).join("")}</div></div>
       <div class="sec"><div class="sec-t"><h3>Folders</h3></div>
@@ -2437,19 +2460,19 @@ function detailClick(t){
   if(t.dataset.act==="close") return closeSheet();
   if(t.dataset.act==="own"){
     const c = findCard(detailId);
-    S.chase[detailId] = { card:snapshot(c), prio:2, want:"Raw", got:true, note:"", added:Date.now(), folders:[], paid:null }; saveChase(); bumpCount();
+    S.chase[detailId] = { card:snapshot(c), prio:S.defPrio, want:"Raw", got:true, note:"", added:Date.now(), folders:[], paid:null }; saveChase(); bumpCount();
     toast(ICON.check, "Added to your collection: "+c.name); return rerenderDetail();
   }
   if(t.dataset.act==="newFolderFromCard"){ folderReturn = detailId; closeSheet(); setTimeout(() => openFolderEditor(null), 320); return; }
   if(t.dataset.act==="add"){
     const c = findCard(detailId);
     if(S.pool[S.idx]?.id === detailId){ closeSheet(); setTimeout(() => act("chase"), 250); return; }
-    S.chase[detailId] = { card:snapshot(c), prio:2, want:"Raw", got:false, note:"", added:Date.now(), folders:[], paid:null }; saveChase(); bumpCount();
+    S.chase[detailId] = { card:snapshot(c), prio:S.defPrio, want:"Raw", got:false, note:"", added:Date.now(), folders:[], paid:null }; saveChase(); bumpCount();
     toast(ICON.heart, "Added: "+c.name); return rerenderDetail();
   }
   if(!e) return;
   if(t.dataset.dfold){ const i = e.folders.indexOf(t.dataset.dfold); i>=0 ? e.folders.splice(i,1) : e.folders.push(t.dataset.dfold); }
-  else if(t.dataset.prio){ e.prio = +t.dataset.prio; }
+  else if(t.dataset.prio){ const v = +t.dataset.prio; if(PRIO[v]) e.prio = v; }
   else if(t.dataset.want){ e.want = t.dataset.want; }
   else if(t.dataset.act==="got"){ e.got = !e.got; if(e.got){ celebrateAt(t); toast(ICON.check, "Collected: "+e.card.name); } }
   else if(t.dataset.act==="remove"){
@@ -2482,7 +2505,7 @@ function openHelp(first){
       <div class="help-hero"><p>Swipe through Pokémon cards and build the list of cards you want to hunt down.</p></div>
       <div class="gestures">
         <div class="gest"><div class="gi" style="background:rgba(255,77,109,.14);color:var(--rose)">${ICON.x}</div><b>← Pass</b><span>Not for me</span></div>
-        <div class="gest"><div class="gi" style="background:var(--chase-grad);color:#3a1800">${ICON.heart}</div><b>Chase →</b><span>Add to my list</span></div>
+        <div class="gest"><div class="gi" style="background:var(--chase-grad);color:#3a1800">${ICON.heart}</div><b>Chase →</b><span>Add to my list at ${esc(PRIO[S.defPrio].label)} priority</span></div>
         <div class="gest"><div class="gi" style="background:rgba(139,108,255,.2);color:#c4b2ff">${ICON.star}</div><b>↑ Grail</b><span>Top priority</span></div>
       </div>
       <div class="sec"><div class="sec-t"><h3>Getting started</h3></div>
@@ -2504,7 +2527,7 @@ function exportText(){
   const F = S.listFolder==="all" ? null : folderById(S.listFolder);
   const items = folderEntries(S.listFolder).sort((a,b) => (a.got-b.got) || b.prio-a.prio || (priceOf(b.card.id)||0)-(priceOf(a.card.id)||0));
   const hunting = items.filter(e=>!e.got), got = items.filter(e=>e.got);
-  const line = e => `${e.prio===3?"🔥 ":e.prio===2?"• ":"◦ "}${e.card.name} — ${e.card.setName} #${e.card.number} (${e.card.rarity})${e.want!=="Raw"?" · want "+e.want:""} · ${money(priceOf(e.card.id))}${e.note?` · ${e.note}`:""}`;
+  const line = e => `${e.prio===P_GRAIL?"🔥 ":e.prio>=2?"• ":"◦ "}${e.card.name} — ${e.card.setName} #${e.card.number} (${e.card.rarity})${e.want!=="Raw"?" · want "+e.want:""} · ${money(priceOf(e.card.id))}${e.note?` · ${e.note}`:""}`;
   const total = hunting.reduce((t,e)=>t+(priceOf(e.card.id)||0),0);
   return `${F ? (F.emoji+" "+F.name).toUpperCase() : "MY POKÉMON CHASE LIST"}\n${hunting.length} cards · ${money(total)} raw market\n\n` + hunting.map(line).join("\n") + (got.length?`\n\n✓ GOT IT (${got.length})\n`+got.map(e=>"✓ "+e.card.name+" — "+e.card.setName+" #"+e.card.number).join("\n"):"");
 }
@@ -2543,7 +2566,7 @@ function exportClick(t){
   if(k==="csv"){ $("#exBox").value = exportCSV(); copy(exportCSV(), "CSV"); }
   if(k==="dl"){ const blob = new Blob([exportCSV()],{type:"text/csv"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`chase-list-${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500); toast(ICON.check,"CSV downloaded"); }
   if(k==="share"){ const text = exportText(); if(navigator.share){ navigator.share({title:"My Pokémon chase list", text}).catch(()=>{}); } else copy(text,"List"); }
-  if(k==="backup"){ const code = "CHASEDECK1:" + btoa(unescape(encodeURIComponent(JSON.stringify({chase:S.chase, decisions:S.decisions, passInfo:S.passInfo, folders:S.folders})))); $("#exBox").value = code; copy(code, "Backup code"); }
+  if(k==="backup"){ const code = "CHASEDECK1:" + btoa(unescape(encodeURIComponent(JSON.stringify({chase:withPr(S.chase), decisions:S.decisions, passInfo:S.passInfo, folders:S.folders})))); $("#exBox").value = code; copy(code, "Backup code"); }
   if(k==="restore"){
     const box = $("#restoreBox");
     if(box.style.display==="none"){ box.style.display="block"; box.focus(); t.textContent="Restore now"; return; }
