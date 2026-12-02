@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-giVQLHGww6Qo7AvJuEg40rf6eh6LWdeZRqY0j0dnA/s='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E/JEXd7Uof7mqT4rQHzoi61b4loXtpgHAMr2eqAoGW0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -397,6 +397,8 @@ img{user-select:none;-webkit-user-drag:none}
 .frow-chips{margin:2px -18px 12px;padding:2px 18px}
 .fhero{background:linear-gradient(160deg,color-mix(in srgb,var(--fc) 22%,transparent),rgba(255,255,255,.025));border-color:color-mix(in srgb,var(--fc) 40%,transparent)}
 .fhero .smart{font-size:9.5px;letter-spacing:.1em;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.14);margin-left:4px;vertical-align:2px}
+.fbtns{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+.fbtns .fedit{position:static}
 .fedit{position:absolute;top:16px;right:16px;font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);padding:6px 10px;border-radius:9px}
 .fdots{position:absolute;left:7px;bottom:7px;display:flex;gap:3px}
 .fdots i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 2px rgba(10,9,19,.8)}
@@ -893,7 +895,7 @@ function rollAndBuild(){
   const r = rollFilters(S.surpriseBase); S.filters = r.f; S.surprise.label = r.label; LS.set("filters", S.filters); buildPool();
 }
 async function buildPool(){
-  S.deckMode = "browse";
+  S.deckMode = "browse"; S.reswipe = null;
   const f = S.filters; const myBuild = ++S.buildId;
   if(!f.sets || !f.sets.length) f.sets = defaultSets();
   const ids = f.sets.filter(id => S.setMap[id]);
@@ -1152,7 +1154,7 @@ function cardHTML(c, depth){
   return `<div class="swipe tier-${t} ${depth===0?"top":"depth-"+depth}" data-id="${esc(c.id)}">
     <div class="tcg">${imgTag(c, depth===0)}<div class="holo"></div><div class="glare"></div>
       <div class="badges" data-sig-for="${esc(c.id)}">${badgesHTML(c.id)}</div>
-      <div class="stamp like">CHASE</div><div class="stamp nope">PASS</div><div class="stamp super">GRAIL</div></div>
+      <div class="stamp like">${S.deckMode==="folder" ? "KEEP" : "CHASE"}</div><div class="stamp nope">${S.deckMode==="folder" ? "REMOVE" : "PASS"}</div><div class="stamp super">GRAIL</div></div>
     <div class="tag">
       <div class="nm">${esc(c.name)}</div>
       <div class="price"><div class="amt ${p==null?"na":""}" data-price-for="${esc(c.id)}">${money(p)}</div></div>
@@ -1169,6 +1171,15 @@ function renderDeck(){
   if(!rest.length && S.pricing.on){
     deckEl.innerHTML = ""; stateEl.hidden = false;
     stateEl.innerHTML = `<div class="loader-card"></div><h2 style="font-size:20px;margin-top:14px">Finding more cards ${esc(priceRangeLabel())}…</h2><div class="progress"><i id="loadBar" style="width:${S.loadP*100}%"></i></div>`;
+    setActs(false); renderMeta(); return;
+  }
+  if(!rest.length && S.deckMode==="folder"){
+    const R = S.reswipe, F = folderById(R?.fid);
+    deckEl.innerHTML = ""; stateEl.hidden = false;
+    stateEl.innerHTML = `<div class="art"><i></i><i></i><i></i></div>
+      <h2>Done with ${esc(F?.name || "this folder")}</h2>
+      <p>You kept ${R?.kept||0} card${R?.kept===1?"":"s"} and removed ${R?.removed||0}. Removed cards are still on your chase list.</p>
+      <div class="btn-row" style="margin-top:6px"><button class="btn primary" data-act="backToFolder">${ICON.heart} Back to ${esc(F?.name || "folder")}</button><button class="btn ghost" data-act="exitFolder">${ICON.sliders} Regular deck</button></div>`;
     setActs(false); renderMeta(); return;
   }
   if(!rest.length){
@@ -1196,7 +1207,10 @@ function renderMeta(){
   const f = S.filters, nSets = (f.sets||[]).length;
   const apiCls = S.apiState==="down" ? "off" : "";
   const live = `<span class="pill" title="${S.apiState==="down"?"Live prices offline":"Live TCGplayer prices"}"><i class="live ${apiCls}"></i><b>${left.toLocaleString()}${S.pricing.on?"+":""}</b> left</span>`;
-  if(S.deckMode === "picks"){
+  if(S.deckMode === "folder"){
+    const F = folderById(S.reswipe?.fid);
+    $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill pickpill" data-act="exitFolder">🔁 Reswiping ${esc(F?.name || "folder")} <span aria-hidden="true">✕</span></button>`;
+  } else if(S.deckMode === "picks"){
     $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill pickpill" data-act="exitPicks">✦ Claude's picks <span aria-hidden="true">✕</span></button>`;
   } else {
     if(S.surprise?.label){ $("#deckMeta").innerHTML = S.loading ? "" : live + `<button class="pill" data-act="filters">🎲 ${esc(S.surprise.label)}</button><button class="pill" data-act="surprise" aria-label="Reroll">🎲 Reroll</button>`; }
@@ -1286,6 +1300,7 @@ function fling(el, kind, sx, sy){
 }
 function decide(card, kind){
   if(!card) return;
+  if(S.deckMode==="folder") return decideFolder(card, kind);
   S.decisions[card.id] = kind; saveDecisions();
   if(kind==="pass"){ S.passInfo[card.id] = [today(), priceOf(card.id)]; } else delete S.passInfo[card.id];
   savePassInfo(); S.back.delete(card.id);
@@ -1305,6 +1320,11 @@ function decide(card, kind){
 function snapshot(c){ const p=S.prices[c.id]; return {id:c.id,name:c.name,number:c.number,rarity:c.rarity,artist:c.artist,img:c.img,imgL:c.imgL,setId:c.setId,setName:c.setName,series:c.series,release:c.release,setTotal:c.setTotal,price:p?.p??null,tcgUrl:p?.url||null}; }
 function undo(){
   const h = S.history.pop(); if(!h) return;
+  if(h.folder){
+    const e = S.chase[h.id]; if(e){ e.folders = h.prevFolders; e.prio = h.prevPrio; saveChase(); }
+    S.reswipe.kept = Math.max(0, S.reswipe.kept - (h.kind==="pass" ? 0 : 1)); S.reswipe.removed = Math.max(0, S.reswipe.removed - (h.kind==="pass" ? 1 : 0));
+    S.idx = Math.max(0, S.idx-1); hideToast(); renderDeck(); return;
+  }
   delete S.decisions[h.id]; saveDecisions(); if(h.kind==="pass"){ delete S.passInfo[h.id]; savePassInfo(); }
   if(h.added){ delete S.chase[h.id]; saveChase(); bumpCount(); }
   S.idx = Math.max(0, S.idx-1);
@@ -1455,6 +1475,40 @@ async function startPicksDeck(){
   S.cands = cards; S.pool = cards.slice(); S.idx = 0; S.history = []; S.loading = false;
   setView("swipe"); renderAll(); ensurePrices();
 }
+
+/* ---------- reswipe a folder: right keeps, left removes from the folder, up keeps as a Grail ---------- */
+async function startFolderDeck(fid){
+  const F = folderById(fid); if(!F || F.type!=="manual") return;
+  const ents = chaseEntriesFor(fid); if(!ents.length){ toast(ICON.warn, "This folder is empty"); return; }
+  const myBuild = ++S.buildId;
+  S.deckMode = "folder"; S.reswipe = {fid, kept:0, removed:0};
+  S.loading = true; S.loadP = 0; S.loadMsg = `Dealing ${F.name}…`; S.pricing = {on:false, done:0, total:0};
+  setView("swipe"); renderDeck();
+  const {out} = await loadSetsFor([...new Set(ents.map(e => e.card.setId))].filter(id => S.setMap[id]), true);
+  if(myBuild !== S.buildId) return;
+  const full = new Map(out.map(c => [c.id, c]));
+  const cards = ents.map(e => full.get(e.card.id) || {...e.card, n:parseInt(e.card.number,10)||0, dex:[], supertype:""});
+  S.cands = cards; S.pool = cards.slice(); S.idx = 0; S.history = []; S.back = new Map(); S.loading = false;
+  renderAll(); ensurePrices();
+}
+function decideFolder(card, kind){
+  const R = S.reswipe, e = S.chase[card.id], F = folderById(R.fid);
+  if(e && F){
+    S.history.push({id:card.id, kind, folder:true, prevFolders:e.folders.slice(), prevPrio:e.prio});
+    if(kind==="pass"){
+      e.folders = e.folders.filter(x => x!==F.id && folderById(x)?.parent!==F.id); R.removed++;
+      const par = F.parent && folderById(F.parent);
+      if(par && !e.folders.includes(par.id)) e.folders.push(par.id);
+      toast(ICON.x, par ? `Moved to ${par.name}: ${card.name}` : `Removed from ${F.name}: ${card.name}`, "Undo", undo);
+    } else {
+      if(kind==="super") e.prio = 3; R.kept++;
+      if(kind==="super") toast(ICON.star, `Kept as a Grail: ${card.name}`, "Undo", undo);
+    }
+    saveChase();
+  } else S.history.push({id:card.id, kind, folder:true, prevFolders:e?.folders.slice() || [], prevPrio:e?.prio || 2});
+  S.idx++; renderDeck(); ensurePrices();
+}
+function exitFolderDeck(){ const fid = S.reswipe?.fid; S.reswipe = null; buildPool(); return fid; }
 
 /* ---------- folders ---------- */
 const escRe = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1612,10 +1666,14 @@ function openFolderPicker(){
 }
 
 /* ---------- chase list ---------- */
+function chaseEntriesFor(fid){ return sortEntries(folderEntries(fid)); }
 function chaseEntries(){
   let arr = folderEntries(S.listFolder);
   if(S.listFilter==="hunting") arr = arr.filter(e => !e.got);
   else if(S.listFilter==="got") arr = arr.filter(e => e.got);
+  return sortEntries(arr);
+}
+function sortEntries(arr){
   const pr = e => priceOf(e.card.id) ?? -1;
   const sorters = {
     priority:(a,b) => b.prio-a.prio || pr(b)-pr(a),
@@ -1654,7 +1712,7 @@ function renderList(soft){
         <div class="stat"><b>${got.length}</b><span>Owned</span></div>
         <div class="stat"><b class="${paidOnes.length ? (gain>=0?"pos":"neg") : ""}">${paidOnes.length ? (gain>=0?"+":"−")+money(Math.abs(gain)) : (got.length ? money(owned) : "—")}</b><span>${paidOnes.length ? "Gain" : "Owned value"}</span></div>
       </div>
-      <button class="fedit" data-act="editFolder">Edit folder</button>
+      <div class="fbtns">${F.type==="manual" && all.length ? `<button class="fedit" data-act="reswipe">🔁 Reswipe</button>` : ""}<button class="fedit" data-act="editFolder">Edit folder</button></div>
     </div>` : `
     <div class="hero">
       <div class="eyebrow">Left to chase</div>
@@ -2530,6 +2588,9 @@ document.addEventListener("click", e => {
   if(a==="surprise") surpriseMe();
   if(a==="select") toggleSelect(!sel.on);
   if(a==="exitPicks") buildPool();
+  if(a==="reswipe") startFolderDeck(S.listFolder);
+  if(a==="exitFolder") exitFolderDeck();
+  if(a==="backToFolder"){ const fid = exitFolderDeck(); if(fid && folderById(fid)){ S.listFolder = fid; LS.set("listFolder", fid); S.listFilter = "all"; } setView("list"); }
   if(a==="list") setView("list");
   if(a==="swipe") setView("swipe");
 });
