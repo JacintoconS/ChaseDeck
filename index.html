@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WbaE7I5DzD9eknCuExXzxIB7oEbCnWuL/1X5le9aALw='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cEmiEnENijWopkGE9Ti2E2aw/bkqer+w6Petwxq6lN4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://images.pokemontcg.io https://images.scrydex.com data: blob:; connect-src 'self' https://raw.githubusercontent.com https://api.tcgdex.net https://api.pokemontcg.io; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0a0913">
@@ -1683,7 +1683,8 @@ function folderEntries(fid){
 /* quick "Add to folder?" bar after a right swipe */
 let fbarTimer = null, fbarCard = null;
 function showFolderBar(id){
-  const manual = orderedManual(); if(!manual.length) return;
+  /* after a swipe: main folders first, then subfolders (each subfolder keeps its parent's order) */
+  const om = orderedManual(), manual = [...om.filter(f => !f.parent), ...om.filter(f => f.parent)]; if(!manual.length) return;
   fbarCard = id; const bar = $("#fbar");
   const draw = () => { const e = S.chase[fbarCard]; if(!e) return hideFolderBar();
     bar.innerHTML = `<span class="fb-t">Add to folder?</span><div class="fb-chips">${manual.map(f => `<button class="fchip sm ${e.folders.includes(f.id)?"on":""}" style="--fc:${f.color}" data-fb="${f.id}">${ficon(f.emoji, f.color)} ${esc(folderLabel(f))}</button>`).join("")}</div>`; };
