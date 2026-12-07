@@ -1,491 +1,657 @@
 {
-  "updated": "2026-11-29",
-  "note": "Vintage keeps outpacing modern: Base Charizard is near $1,000, Jungle and Fossil 1st Edition holos are climbing, and a 1st Edition Chansey PSA 10 sold for $288k on Nov 1. Modern is still correcting under reprints, with more 30th Celebration and Black Bolt/White Flare packs due Dec 4. It's selling season: take profit on spikes now and stage new buys into January–February.",
-  "picks": [
+ "updated": "2026-12-06",
+ "note": "Vintage is still outpacing modern: Base Charizard paused just under $1,000 and Jungle/Fossil 1st Edition holos keep climbing, but several thin-traded Neo and e-Card holos jumped 2–7× in a month, which usually reverts. Modern keeps easing under fresh supply: Delta Reign is below release prices, Unova Heavy Hitters and more 30th Celebration packs hit Dec 4, and Japan is reprinting Phantasmal Flames (Dec) and 30th Celebration (Jan). It's selling season: take profit on spikes now, buy only floors, and stage bigger buys into January–February.",
+ "picks": [
+  {
+   "id": "base1-4",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Base Set Charizard gave back 6% this week after climbing toward $1,000, the kind of quiet week to buy on. Vintage keeps outpacing modern as money rotates out of reprinted sets.",
+   "price": 1001.05,
+   "date": "2026-11-22",
+   "sources": [
     {
-      "id": "base3-5",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Fossil 1st Edition Gengar: top-tier Pokémon, raw up 101% in a year and flat for two weeks after a 35% month. Last PSA 7 comps (~$250) are from 2025, so check eBay sold first; a PSA 7 should still fit the $200–500 budget.",
-      "price": 725.0,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        },
-        {
-          "name": "PSA CardFacts",
-          "url": "https://www.psacard.com/cardfacts"
-        },
-        {
-          "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
-          "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
-        }
-      ]
+     "name": "TCGplayer: cards climbing (Nov 11, 2026)",
+     "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-11-11-2026"
     },
     {
-      "id": "base2-4",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "The Jungle 1st Edition Eeveelution that hasn't run yet: Jolteon is +12% in 90 days while Flareon (+119%) and Vaporeon (+196%) already jumped. PSA 8s last sold around $200–230.",
-      "price": 282.42,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        },
-        {
-          "name": "PSA CardFacts",
-          "url": "https://www.psacard.com/cardfacts"
-        },
-        {
-          "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
-          "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
-        }
-      ]
-    },
-    {
-      "id": "base1-2",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Base Set Blastoise has been flat for 90 days while Base Charizard climbed 20% toward $1,000. Starter holos tend to follow Charizard, and a PSA 7–8 fits the budget.",
-      "price": 232.43,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        },
-        {
-          "name": "TCGplayer: cards climbing (Nov 11, 2026)",
-          "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-11-11-2026"
-        },
-        {
-          "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
-          "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
-        }
-      ]
-    },
-    {
-      "id": "base1-4",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Base Set Charizard keeps climbing (+20% in 90 days, near $1,000) as money rotates from reprinted modern cards into vintage. Moves in steps; buy on a flat week, not after a jump.",
-      "price": 1001.05,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "TCGplayer: cards climbing (Nov 11, 2026)",
-          "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-11-11-2026"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "base2-11",
-      "call": "overheated",
-      "confidence": "medium",
-      "reason": "Jungle 1st Edition Snorlax jumped 38% this week on a handful of sales. Thin-trading jumps usually give some back; wait for it to settle before buying.",
-      "price": 559.74,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "ex7-105",
-      "call": "overheated",
-      "confidence": "high",
-      "reason": "Rocket's Suicune ex is up 678% in a month on very few sales, a classic buyout pattern. These usually revert; avoid buying, and sell now if you own one.",
-      "price": 2332.8,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "base6-3",
-      "call": "sell",
-      "confidence": "medium",
-      "reason": "Legendary Collection Charizard nearly tripled in 90 days, peaked near $7,000 and is already down 19% this week. Oct–Dec is the best season to sell; take profit if you own one.",
-      "price": 3900.0,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sm3-150",
-      "call": "buy",
-      "confidence": "high",
-      "reason": "Out-of-print rainbow Charizard that has climbed steadily all year (+32% in 90 days, +63% in a year) with no sharp spikes. Slow, steady demand is the healthiest kind.",
-      "price": 877.96,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sm9-165",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Sun & Moon tag team alt arts keep setting new highs (+19% this month, +138% in a year) as collectors chase the era. Still a buy, but on a quiet week; it's moving fast.",
-      "price": 2445.57,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "Wargamer: Tag Team cards climbing (Oct 2026)",
-          "url": "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sm9-170",
-      "call": "overheated",
-      "confidence": "medium",
-      "reason": "Jumped another 22% this week, but on only a few sales. Tag team demand is real, yet a near-$4,700 card moving that fast on thin trading is more likely to cool than keep going.",
-      "price": 3857.8,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "Wargamer: Tag Team cards climbing (Oct 2026)",
-          "url": "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "swsh7-183",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Out-of-print Evolving Skies Eeveelution alt art. Gave back 9% this week after a strong month, a better entry than last week's price.",
-      "price": 41.26,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "swsh7-172",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Same story as Sylveon V: out-of-print Eeveelution alt art, up 38% in 90 days. Up 31% this month, so it's moving fast; set a price and be patient.",
-      "price": 33.79,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "swsh8-250",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Fusion Strike alt arts keep firming while modern prices fall. Mew V is up another 10% this week and 69% in a year.",
-      "price": 41.39,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sv3pt5-199",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "151's Charizard ex SIR is 25% below its summer level and has been flat for two weeks. Special sets usually find a floor, and Charizard demand recovers first.",
-      "price": 281.26,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sv10-231",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "Down 39% in 90 days, but up 7% over the last two weeks, a sign the slide is ending. Mewtwo is top-tier and Destined Rivals is 18 months old.",
-      "price": 296.91,
-      "date": "2026-11-29",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sv3-223",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "Down about 20% from its high and up 4% this week. Charizard demand rarely stays down, though Obsidian Flames may keep drifting a little.",
-      "price": 82.64,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sv6-188",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "Down 22% from its high but up 5% this month, an early sign the drop is over. Eevee cards are perennial favorites.",
-      "price": 72.78,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sv8pt5-161",
-      "call": "dip",
-      "confidence": "low",
-      "reason": "Prismatic's top chase is about 25% below its peak and only drifting slightly (−3% this month). Close to a floor but reprints keep coming; buy in small steps if at all.",
-      "price": 1130.37,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "TCGplayer: cards dropping (Oct 2026)",
-          "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-dropping-in-price-10-13-2026"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "sv3pt5-200",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "151's Blastoise SIR is about a quarter below its summer high but still easing (−5% this month). Watch for a flat month before buying.",
-      "price": 106.33,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "me1-179",
-      "call": "dip",
-      "confidence": "low",
-      "reason": "Down 36% in six months and still easing. Mega Lucario Z ex leads February's Flowing Fists, but its Japanese SAR sells for only ~$68, so expect a mild boost at most.",
-      "price": 157.59,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        },
-        {
-          "name": "ScreenRant: Flowing Fists in Feb 2027",
-          "url": "https://screenrant.com/pokemon-flowing-fists-february-2027/"
-        },
-        {
-          "name": "Fuji Card Shop: Aura Seeker (M7) top cards, Nov 27",
-          "url": "https://www.fujicardshop.com/top-10-most-expensive-cards-from-m7-aura-seeker/"
-        }
-      ]
-    },
-    {
-      "id": "me2pt5-284",
-      "call": "sell",
-      "confidence": "medium",
-      "reason": "Down 48% in 90 days. The drop is slowing (−2% this week), but Ascended Heroes reprints keep supply high and Oct–Dec is the season to sell.",
-      "price": 527.89,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
-          "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "me2pt5-277",
-      "call": "sell",
-      "confidence": "medium",
-      "reason": "Same reprint pressure as Mega Gengar: down 46% in 90 days and still easing. Sell into the holiday season rather than wait.",
-      "price": 192.56,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
-          "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "me55-150",
-      "call": "hold",
-      "confidence": "medium",
-      "reason": "30th Celebration prices fell fast on generous pull rates and are bouncing a little (+7% this week), but more product lands Dec 4 (tins, binder) plus a Japanese reprint in January. Hold, don't add.",
-      "price": 39.52,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
-          "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
-        },
-        {
-          "name": "TCG Reserve: release calendar (Nov 23, 2026)",
-          "url": "https://tcgreserve.com/blogs/news/pokemon-tcg-release-calendar"
-        },
-        {
-          "name": "BoosterBulletin: Black Friday 2026 drops",
-          "url": "https://boosterbulletin.com/pokemon/black-friday-cyber-monday-2026/"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "me6-138",
-      "call": "overheated",
-      "confidence": "low",
-      "reason": "Delta Reign is three weeks old and Mega Rayquaza is still about two-thirds below launch prices. Standard sets usually keep drifting in year one; wait for spring.",
-      "price": 295.56,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "NerdSnack: market movers",
-          "url": "https://nerdsnack.com/?p=12995"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
+     "name": "ChaseDeck price history"
     }
-  ],
-  "history": [
+   ]
+  },
+  {
+   "id": "base3-5",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Fossil 1st Edition Gengar: top-tier Pokémon, raw up 101% in a year and flat for two weeks after a 35% month. Last PSA 7 comps (~$250) are from 2025, so check eBay sold first; a PSA 7 should still fit the $200–500 budget.",
+   "price": 725.0,
+   "date": "2026-11-29",
+   "sources": [
     {
-      "id": "sm6-120",
-      "call": "buy",
-      "confidence": "low",
-      "reason": "Steady, quiet climber (+19% in a year). Greninja demand is reliable and this Sun & Moon print is out of print.",
-      "price": 64.6,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
+     "name": "ChaseDeck price history"
     },
     {
-      "id": "sv8pt5-156",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "Down 29% from its summer level after the September Prismatic Evolutions reprints, but flat for two weeks. Eeveelution SIRs have historically recovered once reprint waves end.",
-      "price": 375.94,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "TCGplayer: cards dropping (Oct 2026)",
-          "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-dropping-in-price-10-13-2026"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
     },
     {
-      "id": "swsh12pt5gg-GG70",
-      "call": "dip",
-      "confidence": "medium",
-      "reason": "Crown Zenith is out of print and its Galarian Gallery cards rose earlier this year, then gave some back (−29% in 90 days). Looks like a pullback, not a collapse.",
-      "price": 150.1,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "TCGplayer: cards climbing (Mar 2026)",
-          "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-03-31-2026"
-        },
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "me4-116",
-      "call": "dip",
-      "confidence": "low",
-      "reason": "Down about 75% from launch as Chaos Rising was opened, and now flattening. The set is still in print, so the bottom may take a while.",
-      "price": 103.34,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
-    },
-    {
-      "id": "swsh7-166",
-      "call": "buy",
-      "confidence": "medium",
-      "reason": "Cheapest of the climbing Evolving Skies Eeveelution alt arts, up 72% in a year and still rising.",
-      "price": 25.99,
-      "date": "2026-11-22",
-      "sources": [
-        {
-          "name": "ChaseDeck price history"
-        }
-      ]
+     "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
+     "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
     }
-  ],
-  "reprintWatch": [
+   ]
+  },
+  {
+   "id": "base2-4",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "The Jungle 1st Edition Eeveelution that hasn't run yet: Jolteon is +12% in 90 days while Flareon (+119%) and Vaporeon (+196%) already jumped. PSA 8s last sold around $200–230.",
+   "price": 282.42,
+   "date": "2026-11-29",
+   "sources": [
     {
-      "set": "sv8pt5",
-      "note": "Prismatic Evolutions keeps getting new print waves; Eeveelution SIRs still easing"
+     "name": "ChaseDeck price history"
     },
     {
-      "set": "me2pt5",
-      "note": "Ascended Heroes reprints and bigger print runs are pressuring singles (Nov 2026)"
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
     },
     {
-      "set": "me55",
-      "note": "30th Celebration: high pull rates, more tins and a binder Dec 4, and a Japanese reprint due Jan 2027"
-    },
-    {
-      "set": "me55c",
-      "note": "30th Celebration: high pull rates, more tins and a binder Dec 4, and a Japanese reprint due Jan 2027"
-    },
-    {
-      "set": "zsv10pt5",
-      "note": "Unova Heavy Hitters Premium Collection (6 Black Bolt packs) hits retail Dec 4, 2026"
-    },
-    {
-      "set": "rsv10pt5",
-      "note": "Unova Heavy Hitters Premium Collection (6 White Flare packs) hits retail Dec 4, 2026"
+     "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
+     "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
     }
-  ]
+   ]
+  },
+  {
+   "id": "base1-2",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Base Set Blastoise has been flat for 90 days while Base Charizard climbed 20% toward $1,000. Starter holos tend to follow Charizard, and a PSA 7–8 fits the budget.",
+   "price": 232.43,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "TCGplayer: cards climbing (Nov 11, 2026)",
+     "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-11-11-2026"
+    },
+    {
+     "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
+     "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
+    }
+   ]
+  },
+  {
+   "id": "base1-15",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Completes the Base Set starter trio: Venusaur fell 25% from its $182 high and has been flat for a month while Charizard and Blastoise held up. Unlimited PSA 7s last sold near $160, inside the budget.",
+   "price": 136.67,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
+    },
+    {
+     "name": "CardLoft: modern vs vintage split (Aug 2026)",
+     "url": "https://cardloft.app/news/pokemon/pokemon-card-market-modern-vintage-split"
+    }
+   ]
+  },
+  {
+   "id": "base3-14",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Fossil 1st Edition Raichu has climbed steadily (+78% in 90 days, +8% in two weeks) without a single big jump, and the Pikachu line is top-tier. Last 1st Edition PSA 8 comps were about $100 and PSA 9s about $255, so check recent eBay sales first.",
+   "price": 226.01,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
+    }
+   ]
+  },
+  {
+   "id": "sm3-150",
+   "call": "buy",
+   "confidence": "high",
+   "reason": "Out-of-print rainbow Charizard that has climbed steadily all year (+32% in 90 days, +63% in a year) with no sharp spikes. Slow, steady demand is the healthiest kind.",
+   "price": 877.96,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv3pt5-199",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "151's Charizard ex SIR has held about $280–300 for a month, 20% under its summer high. 151 is more than three years old, past the 3–9 month window where special sets find their floor; this is the floor to buy.",
+   "price": 281.26,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "TCGIndex: Pokémon market, November 2026",
+     "url": "https://tcgindex.io/insights/pokemon-card-market-november-2026"
+    }
+   ]
+  },
+  {
+   "id": "swsh7-175",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Out-of-print Evolving Skies Glaceon V alt art: 10% under its 90-day high and flat for a month (−1%). The cheaper full arts are climbing while the alt arts rest, so this looks like a floor ahead of January.",
+   "price": 145.29,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sm9-165",
+   "call": "hold",
+   "confidence": "medium",
+   "reason": "Up another 22% this month to new highs. Owners should hold into the season; new buyers should wait for a flat week rather than chase it in December.",
+   "price": 2445.57,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Wargamer: Tag Team cards climbing (Oct 2026)",
+     "url": "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "base2-11",
+   "call": "overheated",
+   "confidence": "low",
+   "reason": "Jungle 1st Edition Snorlax jumped 38% two weeks ago on a handful of sales and has held there since. Snorlax demand is real (a 1st Edition PSA 10 hit $63k this year), but wait for a pullback before buying.",
+   "price": 559.74,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "ex7-105",
+   "call": "overheated",
+   "confidence": "high",
+   "reason": "Rocket's Suicune ex is up 678% in a month on very few sales, a classic buyout pattern. These usually revert; avoid buying, and sell now if you own one.",
+   "price": 2332.8,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "neo4-10",
+   "call": "overheated",
+   "confidence": "high",
+   "reason": "Neo Destiny Dark Typhlosion went from about $275 to $2,000 in a month on three sales, a buyout pattern. Avoid buying; sell into it if you own one.",
+   "price": 1999.99,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "base6-3",
+   "call": "sell",
+   "confidence": "medium",
+   "reason": "Legendary Collection Charizard nearly tripled in 90 days, peaked near $7,000 and is already down 19% this week. Oct–Dec is the best season to sell; take profit if you own one.",
+   "price": 3900.0,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me2pt5-284",
+   "call": "sell",
+   "confidence": "medium",
+   "reason": "Down 48% in 90 days. The drop is slowing (−2% this week), but Ascended Heroes reprints keep supply high and Oct–Dec is the season to sell.",
+   "price": 527.89,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
+     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
+    },
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "TCGIndex: Pokémon market, November 2026",
+     "url": "https://tcgindex.io/insights/pokemon-card-market-november-2026"
+    }
+   ]
+  },
+  {
+   "id": "swsh7-183",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Out-of-print Evolving Skies Sylveon V full art (not the alt art), up 10% this week to a new high. Eeveelution full arts keep climbing while their alt arts rest; buy on a flat week.",
+   "price": 41.26,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "swsh7-172",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Out-of-print Evolving Skies Vaporeon V full art, up 43% in 90 days and flat this week (−2%), a good entry after a strong month.",
+   "price": 33.79,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "swsh8-250",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Fusion Strike Mew V full art keeps firming (+27% this month, +73% in a year) while modern SIRs fall. Out of print with plenty of sales to resell into.",
+   "price": 41.39,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "swsh7-174",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "The Glaceon V full art from Evolving Skies, climbing steadily (+17% in 90 days, +63% in a year) behind Vaporeon and Leafeon. Out of print, traded daily.",
+   "price": 29.06,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "swsh11tg-TG10",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Lost Origin Snorlax trainer gallery: out of print, traded every day and up 126% in a year with no spikes. Snorlax cards are setting records across eras.",
+   "price": 27.28,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "SI: Snorlax cards hit all-time highs (Jun 2026)",
+     "url": "https://www.si.com/collectibles/4-snorlax-cards-hit-all-time-highs-2026-pokemon-market-stays-hot"
+    }
+   ]
+  },
+  {
+   "id": "base1-12",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Base Set Ninetales holo, up 79% in a year and following Charizard's lead. A cheap way into WOTC holos; unlimited PSA 8s run about $80.",
+   "price": 40.59,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
+    }
+   ]
+  },
+  {
+   "id": "base1-7",
+   "call": "buy",
+   "confidence": "low",
+   "reason": "Base Set Hitmonchan is the cheapest Base holo with real volume (sales almost daily) and up 16% this month. Easy to flip on Facebook, but it's a low-ceiling card.",
+   "price": 22.57,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv3pt5-175",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "151 Psyduck illustration rare: down 28% in 90 days, then flat for a month (+3%) with daily sales. 151 is long past its floor window, and Psyduck is a fan favorite.",
+   "price": 49.28,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv4pt5-201",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Paldean Fates shiny Ditto: 36% under its yearly high and flat for a month (+6% in two weeks). Special set, nearly three years old and out of print.",
+   "price": 35.37,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me55-150",
+   "call": "hold",
+   "confidence": "medium",
+   "reason": "30th Celebration prices are bouncing (+12% this month), but new English tins and binders hit Dec 4 and a Japanese reprint ships Jan 18–30. Hold; don't add until that supply is absorbed.",
+   "price": 39.52,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
+     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
+    },
+    {
+     "name": "TCG Reserve: release calendar (Nov 23, 2026)",
+     "url": "https://tcgreserve.com/blogs/news/pokemon-tcg-release-calendar"
+    },
+    {
+     "name": "BoosterBulletin: Black Friday 2026 drops",
+     "url": "https://boosterbulletin.com/pokemon/black-friday-cyber-monday-2026/"
+    },
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PokéZentrum: 30th Celebration Japanese reprint, ships Jan 18–30, 2027",
+     "url": "https://pokezentrum.de/pokemon-karten-news/pokemon-30th-celebration-reprint-offiziell-angekuendigt/"
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "id": "sm9-170",
+   "call": "overheated",
+   "confidence": "medium",
+   "reason": "Jumped another 22% this week, but on only a few sales. Tag team demand is real, yet a near-$4,700 card moving that fast on thin trading is more likely to cool than keep going.",
+   "price": 3857.8,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Wargamer: Tag Team cards climbing (Oct 2026)",
+     "url": "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv10-231",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Down 39% in 90 days, but up 7% over the last two weeks, a sign the slide is ending. Mewtwo is top-tier and Destined Rivals is 18 months old.",
+   "price": 296.91,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv3-223",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Down about 20% from its high and up 4% this week. Charizard demand rarely stays down, though Obsidian Flames may keep drifting a little.",
+   "price": 82.64,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv6-188",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Down 22% from its high but up 5% this month, an early sign the drop is over. Eevee cards are perennial favorites.",
+   "price": 72.78,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv8pt5-161",
+   "call": "dip",
+   "confidence": "low",
+   "reason": "Prismatic's top chase is about 25% below its peak and only drifting slightly (−3% this month). Close to a floor but reprints keep coming; buy in small steps if at all.",
+   "price": 1130.37,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "TCGplayer: cards dropping (Oct 2026)",
+     "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-dropping-in-price-10-13-2026"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv3pt5-200",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "151's Blastoise SIR is about a quarter below its summer high but still easing (−5% this month). Watch for a flat month before buying.",
+   "price": 106.33,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me1-179",
+   "call": "dip",
+   "confidence": "low",
+   "reason": "Down 36% in six months and still easing. Mega Lucario Z ex leads February's Flowing Fists, but its Japanese SAR sells for only ~$68, so expect a mild boost at most.",
+   "price": 157.59,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "ScreenRant: Flowing Fists in Feb 2027",
+     "url": "https://screenrant.com/pokemon-flowing-fists-february-2027/"
+    },
+    {
+     "name": "Fuji Card Shop: Aura Seeker (M7) top cards, Nov 27",
+     "url": "https://www.fujicardshop.com/top-10-most-expensive-cards-from-m7-aura-seeker/"
+    }
+   ]
+  },
+  {
+   "id": "me2pt5-277",
+   "call": "sell",
+   "confidence": "medium",
+   "reason": "Same reprint pressure as Mega Gengar: down 46% in 90 days and still easing. Sell into the holiday season rather than wait.",
+   "price": 192.56,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
+     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me6-138",
+   "call": "overheated",
+   "confidence": "low",
+   "reason": "Delta Reign is three weeks old and Mega Rayquaza is still about two-thirds below launch prices. Standard sets usually keep drifting in year one; wait for spring.",
+   "price": 295.56,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "NerdSnack: market movers",
+     "url": "https://nerdsnack.com/?p=12995"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sm6-120",
+   "call": "buy",
+   "confidence": "low",
+   "reason": "Steady, quiet climber (+19% in a year). Greninja demand is reliable and this Sun & Moon print is out of print.",
+   "price": 64.6,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "sv8pt5-156",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Down 29% from its summer level after the September Prismatic Evolutions reprints, but flat for two weeks. Eeveelution SIRs have historically recovered once reprint waves end.",
+   "price": 375.94,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "TCGplayer: cards dropping (Oct 2026)",
+     "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-dropping-in-price-10-13-2026"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "swsh12pt5gg-GG70",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Crown Zenith is out of print and its Galarian Gallery cards rose earlier this year, then gave some back (−29% in 90 days). Looks like a pullback, not a collapse.",
+   "price": 150.1,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "TCGplayer: cards climbing (Mar 2026)",
+     "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-03-31-2026"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me4-116",
+   "call": "dip",
+   "confidence": "low",
+   "reason": "Down about 75% from launch as Chaos Rising was opened, and now flattening. The set is still in print, so the bottom may take a while.",
+   "price": 103.34,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "swsh7-166",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Cheapest of the climbing Evolving Skies Eeveelution alt arts, up 72% in a year and still rising.",
+   "price": 25.99,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  }
+ ],
+ "reprintWatch": [
+  {
+   "set": "sv8pt5",
+   "note": "Prismatic Evolutions keeps getting new print waves; Eeveelution SIRs still easing"
+  },
+  {
+   "set": "me2pt5",
+   "note": "Ascended Heroes reprints and bigger print runs are pressuring singles (Nov 2026)"
+  },
+  {
+   "set": "me55",
+   "note": "30th Celebration: high pull rates, tins and a binder out Dec 4, and a confirmed Japanese reprint shipping Jan 18–30, 2027"
+  },
+  {
+   "set": "me55c",
+   "note": "30th Celebration: high pull rates, tins and a binder out Dec 4, and a confirmed Japanese reprint shipping Jan 18–30, 2027"
+  },
+  {
+   "set": "zsv10pt5",
+   "note": "Unova Heavy Hitters Premium Collection (6 Black Bolt packs) on shelves since Dec 4, 2026"
+  },
+  {
+   "set": "rsv10pt5",
+   "note": "Unova Heavy Hitters Premium Collection (6 White Flare packs) on shelves since Dec 4, 2026"
+  },
+  {
+   "set": "me2",
+   "note": "Japan's Inferno X (Phantasmal Flames) reprint ships Dec 10–25, 2026; Japanese restocks tend to lead English prices by 30–60 days"
+  }
+ ]
 }
