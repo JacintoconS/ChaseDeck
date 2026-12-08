@@ -417,27 +417,27 @@
   },
   "swsh1": {
    "group": "SWSH01: Sword & Shield Base Set",
-   "how": "name",
+   "how": "code",
    "cards": "30/30"
   },
   "swsh2": {
    "group": "SWSH02: Rebel Clash",
-   "how": "name",
+   "how": "code",
    "cards": "35/35"
   },
   "swsh3": {
    "group": "SWSH03: Darkness Ablaze",
-   "how": "name",
+   "how": "code",
    "cards": "25/25"
   },
   "swsh35": {
    "group": "Champion's Path",
-   "how": "name",
+   "how": "code",
    "cards": "12/12"
   },
   "swsh4": {
    "group": "SWSH04: Vivid Voltage",
-   "how": "name",
+   "how": "code",
    "cards": "44/44"
   },
   "swsh45": {
@@ -452,32 +452,32 @@
   },
   "swsh5": {
    "group": "SWSH05: Battle Styles",
-   "how": "name",
+   "how": "code",
    "cards": "42/42"
   },
   "swsh6": {
    "group": "SWSH06: Chilling Reign",
-   "how": "name",
+   "how": "code",
    "cards": "74/74"
   },
   "swsh7": {
    "group": "SWSH07: Evolving Skies",
-   "how": "name",
+   "how": "code",
    "cards": "72/72"
   },
   "cel25": {
    "group": "Celebrations",
-   "how": "name",
+   "how": "code",
    "cards": "1/1"
   },
   "swsh8": {
    "group": "SWSH08: Fusion Strike",
-   "how": "name",
+   "how": "code",
    "cards": "40/40"
   },
   "swsh9": {
    "group": "SWSH09: Brilliant Stars",
-   "how": "name",
+   "how": "code",
    "cards": "35/35"
   },
   "swsh9tg": {
@@ -487,7 +487,7 @@
   },
   "swsh10": {
    "group": "SWSH10: Astral Radiance",
-   "how": "name",
+   "how": "code",
    "cards": "57/57"
   },
   "swsh10tg": {
@@ -502,7 +502,7 @@
   },
   "swsh11": {
    "group": "SWSH11: Lost Origin",
-   "how": "name",
+   "how": "code",
    "cards": "46/46"
   },
   "swsh11tg": {
@@ -512,7 +512,7 @@
   },
   "swsh12": {
    "group": "SWSH12: Silver Tempest",
-   "how": "name",
+   "how": "code",
    "cards": "46/46"
   },
   "swsh12tg": {
