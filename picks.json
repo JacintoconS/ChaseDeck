@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "note": "Vintage is still outpacing modern: Base Charizard paused just under $1,000 and Jungle/Fossil 1st Edition holos keep climbing, but several thin-traded Neo and e-Card holos jumped 2–7× in a month, which usually reverts. Modern keeps easing under fresh supply: Delta Reign is below release prices, Unova Heavy Hitters and more 30th Celebration packs hit Dec 4, and Japan is reprinting Phantasmal Flames (Dec) and 30th Celebration (Jan). It's selling season: take profit on spikes now, buy only floors, and stage bigger buys into January–February.",
+ "updated": "2026-12-20",
+ "note": "Vintage keeps holding up better than modern. Base Charizard is steady near $1,000 and Fossil and Jungle 1st Edition holos are flat after big runs. Modern singles fell about 1.5% from mid-November to mid-December. Delta Reign is down 15–38% as it gets opened, and 30th Celebration gave back its November bounce. Supply keeps coming: Japan's Inferno X reprint is shipping now, the 30th Celebration reprint lands Jan 18–30, and Prismatic ETBs are being reprinted. The February 'Heroic Charge' tins are reported to include Delta Reign and Pitch Black packs. Japan's Gold & Silver ex★ sets (Entei, Raikou, Suicune) arrive May 2027, which may lift Johto-era cards. Several thin-traded EX-era holos are up 3–5× in a month on a handful of sales (FireRed & LeafGreen Gengar ex, Dark Celebi, Deoxys Metagross); treat these as buyouts. Sell spikes into the last weeks of the season, and stage buys for January–February, the cheapest months.",
  "picks": [
   {
    "id": "base1-4",
@@ -164,36 +164,6 @@
    ]
   },
   {
-   "id": "sm9-165",
-   "call": "hold",
-   "confidence": "medium",
-   "reason": "Up another 22% this month to new highs. Owners should hold into the season; new buyers should wait for a flat week rather than chase it in December.",
-   "price": 2445.57,
-   "date": "2026-11-22",
-   "sources": [
-    {
-     "name": "Wargamer: Tag Team cards climbing (Oct 2026)",
-     "url": "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
-    },
-    {
-     "name": "ChaseDeck price history"
-    }
-   ]
-  },
-  {
-   "id": "base2-11",
-   "call": "overheated",
-   "confidence": "low",
-   "reason": "Jungle 1st Edition Snorlax jumped 38% two weeks ago on a handful of sales and has held there since. Snorlax demand is real (a 1st Edition PSA 10 hit $63k this year), but wait for a pullback before buying.",
-   "price": 559.74,
-   "date": "2026-11-29",
-   "sources": [
-    {
-     "name": "ChaseDeck price history"
-    }
-   ]
-  },
-  {
    "id": "ex7-105",
    "call": "overheated",
    "confidence": "high",
@@ -229,27 +199,6 @@
    "sources": [
     {
      "name": "ChaseDeck price history"
-    }
-   ]
-  },
-  {
-   "id": "me2pt5-284",
-   "call": "sell",
-   "confidence": "medium",
-   "reason": "Down 48% in 90 days. The drop is slowing (−2% this week), but Ascended Heroes reprints keep supply high and Oct–Dec is the season to sell.",
-   "price": 527.89,
-   "date": "2026-11-22",
-   "sources": [
-    {
-     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
-     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
-    },
-    {
-     "name": "ChaseDeck price history"
-    },
-    {
-     "name": "TCGIndex: Pokémon market, November 2026",
-     "url": "https://tcgindex.io/insights/pokemon-card-market-november-2026"
     }
    ]
   },
@@ -340,19 +289,6 @@
    ]
   },
   {
-   "id": "base1-7",
-   "call": "buy",
-   "confidence": "low",
-   "reason": "Base Set Hitmonchan is the cheapest Base holo with real volume (sales almost daily) and up 16% this month. Easy to flip on Facebook, but it's a low-ceiling card.",
-   "price": 22.57,
-   "date": "2026-12-06",
-   "sources": [
-    {
-     "name": "ChaseDeck price history"
-    }
-   ]
-  },
-  {
    "id": "sv3pt5-175",
    "call": "buy",
    "confidence": "medium",
@@ -379,31 +315,87 @@
    ]
   },
   {
-   "id": "me55-150",
-   "call": "hold",
+   "id": "sm9-165",
+   "call": "sell",
    "confidence": "medium",
-   "reason": "30th Celebration prices are bouncing (+12% this month), but new English tins and binders hit Dec 4 and a Japanese reprint ships Jan 18–30. Hold; don't add until that supply is absorbed.",
-   "price": 39.52,
-   "date": "2026-11-22",
+   "reason": "Gengar & Mimikyu-GX alt art hit another new high at about $2,800 (+15% this month, +146% in a year) on few sales. December is the best season to sell; owners should take profit before the January lull.",
+   "price": 2808.5,
+   "date": "2026-12-20",
    "sources": [
-    {
-     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
-     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
-    },
-    {
-     "name": "TCG Reserve: release calendar (Nov 23, 2026)",
-     "url": "https://tcgreserve.com/blogs/news/pokemon-tcg-release-calendar"
-    },
-    {
-     "name": "BoosterBulletin: Black Friday 2026 drops",
-     "url": "https://boosterbulletin.com/pokemon/black-friday-cyber-monday-2026/"
-    },
     {
      "name": "ChaseDeck price history"
     },
     {
-     "name": "PokéZentrum: 30th Celebration Japanese reprint, ships Jan 18–30, 2027",
-     "url": "https://pokezentrum.de/pokemon-karten-news/pokemon-30th-celebration-reprint-offiziell-angekuendigt/"
+     "name": "TCGplayer: cards climbing (Dec 15, 2026)",
+     "url": "https://seller.tcgplayer.com/blog/price-trends-pok%C3%A9mon-cards-climbing-in-price-12-15-2026"
+    }
+   ]
+  },
+  {
+   "id": "base5-4",
+   "call": "buy",
+   "confidence": "medium",
+   "reason": "Team Rocket Dark Charizard has been flat for 90 days (+31% in a year) while Base Charizard more than doubled. A lagging Charizard WOTC holo is a good long-term hold; check eBay sold for PSA 7–8 copies before buying.",
+   "price": 387.74,
+   "date": "2026-12-20",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
+    }
+   ]
+  },
+  {
+   "id": "base1-10",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Base Set Mewtwo holo is 15% under its fall high and has been flat for two weeks. Mewtwo holds value as well as anything; unlimited PSA 8s last sold around $150, which fits the budget.",
+   "price": 80.31,
+   "date": "2026-12-20",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PSA CardFacts",
+     "url": "https://www.psacard.com/cardfacts"
+    }
+   ]
+  },
+  {
+   "id": "swsh12pt5gg-GG30",
+   "call": "dip",
+   "confidence": "medium",
+   "reason": "Crown Zenith's Pikachu trainer gallery is 18% under its 90-day high and has been flat for a month, with sales every day. Crown Zenith is out of print and the card is still up 84% in a year.",
+   "price": 36.61,
+   "date": "2026-12-20",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "Adventure Collectors: print status (Dec 2026)",
+     "url": "https://theadventurecollectors.com/blog/how-pokemon-print-runs-work"
+    }
+   ]
+  },
+  {
+   "id": "base1-3",
+   "call": "dip",
+   "confidence": "low",
+   "reason": "Base Set Chansey ran up after a 1st Edition PSA 10 sold for $288k, then gave back 29%. It has been flat for two weeks with steady sales, so the drop looks done, but this is a cheap holo to flip, not a big hold.",
+   "price": 45.85,
+   "date": "2026-12-20",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "CardWire: 1st Ed Chansey PSA 10 sells for $288k (Nov 2026)",
+     "url": "https://cardwire.com/wire/2026-11-10-chansey-s-1st-edition-psa-10-sells-for-288-000-as-vintage-pokemon-keeps-climbing"
     }
    ]
   }
@@ -622,24 +614,117 @@
      "name": "ChaseDeck price history"
     }
    ]
+  },
+  {
+   "id": "sm9-165",
+   "call": "hold",
+   "confidence": "medium",
+   "reason": "Up another 22% this month to new highs. Owners should hold into the season; new buyers should wait for a flat week rather than chase it in December.",
+   "price": 2445.57,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Wargamer: Tag Team cards climbing (Oct 2026)",
+     "url": "https://www.wargamer.com/pokemon-trading-card-game/tag-team-pokemon-price-spikes"
+    },
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "base2-11",
+   "call": "overheated",
+   "confidence": "low",
+   "reason": "Jungle 1st Edition Snorlax jumped 38% two weeks ago on a handful of sales and has held there since. Snorlax demand is real (a 1st Edition PSA 10 hit $63k this year), but wait for a pullback before buying.",
+   "price": 559.74,
+   "date": "2026-11-29",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me2pt5-284",
+   "call": "sell",
+   "confidence": "medium",
+   "reason": "Down 48% in 90 days. The drop is slowing (−2% this week), but Ascended Heroes reprints keep supply high and Oct–Dec is the season to sell.",
+   "price": 527.89,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
+     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
+    },
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "TCGIndex: Pokémon market, November 2026",
+     "url": "https://tcgindex.io/insights/pokemon-card-market-november-2026"
+    }
+   ]
+  },
+  {
+   "id": "base1-7",
+   "call": "buy",
+   "confidence": "low",
+   "reason": "Base Set Hitmonchan is the cheapest Base holo with real volume (sales almost daily) and up 16% this month. Easy to flip on Facebook, but it's a low-ceiling card.",
+   "price": 22.57,
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "name": "ChaseDeck price history"
+    }
+   ]
+  },
+  {
+   "id": "me55-150",
+   "call": "hold",
+   "confidence": "medium",
+   "reason": "30th Celebration prices are bouncing (+12% this month), but new English tins and binders hit Dec 4 and a Japanese reprint ships Jan 18–30. Hold; don't add until that supply is absorbed.",
+   "price": 39.52,
+   "date": "2026-11-22",
+   "sources": [
+    {
+     "name": "Midpoint: Pokémon prices dropping (Nov 2026)",
+     "url": "https://blog.cardcenteringtool.com/pokemon-card-prices-dropping-november-2026-key-market-insights/"
+    },
+    {
+     "name": "TCG Reserve: release calendar (Nov 23, 2026)",
+     "url": "https://tcgreserve.com/blogs/news/pokemon-tcg-release-calendar"
+    },
+    {
+     "name": "BoosterBulletin: Black Friday 2026 drops",
+     "url": "https://boosterbulletin.com/pokemon/black-friday-cyber-monday-2026/"
+    },
+    {
+     "name": "ChaseDeck price history"
+    },
+    {
+     "name": "PokéZentrum: 30th Celebration Japanese reprint, ships Jan 18–30, 2027",
+     "url": "https://pokezentrum.de/pokemon-karten-news/pokemon-30th-celebration-reprint-offiziell-angekuendigt/"
+    }
+   ]
   }
  ],
  "reprintWatch": [
   {
    "set": "sv8pt5",
-   "note": "Prismatic Evolutions keeps getting new print waves; Eeveelution SIRs still easing"
+   "note": "Prismatic Evolutions ETBs are being reprinted (Dec 2026) and restocks keep coming; Eeveelution SIRs still easing"
   },
   {
    "set": "me2pt5",
-   "note": "Ascended Heroes reprints and bigger print runs are pressuring singles (Nov 2026)"
+   "note": "Ascended Heroes is still in print, with ETBs and tins restocking at Target and Walmart in December 2026"
   },
   {
    "set": "me55",
-   "note": "30th Celebration: high pull rates, tins and a binder out Dec 4, and a confirmed Japanese reprint shipping Jan 18–30, 2027"
+   "note": "30th Celebration is still in print, and Japan's reprint ships Jan 18–30, 2027"
   },
   {
    "set": "me55c",
-   "note": "30th Celebration: high pull rates, tins and a binder out Dec 4, and a confirmed Japanese reprint shipping Jan 18–30, 2027"
+   "note": "30th Celebration is still in print, and Japan's reprint ships Jan 18–30, 2027"
   },
   {
    "set": "zsv10pt5",
@@ -651,7 +736,15 @@
   },
   {
    "set": "me2",
-   "note": "Japan's Inferno X (Phantasmal Flames) reprint ships Dec 10–25, 2026; Japanese restocks tend to lead English prices by 30–60 days"
+   "note": "Japan's Inferno X (Phantasmal Flames) reprint shipping Dec 10–25, 2026; English prices tend to follow in 30–60 days"
+  },
+  {
+   "set": "me6",
+   "note": "Delta Reign is still in print, and the Heroic Charge tins (reported for Feb 12, 2027) include Delta Reign packs"
+  },
+  {
+   "set": "me5",
+   "note": "Pitch Black packs are reported in the Heroic Charge tins (Feb 12, 2027)"
   }
  ]
 }
